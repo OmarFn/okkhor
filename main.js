@@ -11,7 +11,9 @@ const { spawn, execFile } = require('child_process');
 const { makeToggleDebouncer, punctuate, sanitizeSamples, capSamples } = require('./voice-util.js');
 const { DEFAULT_SETTINGS, sanitizeSettings, mergeSettings } = require('./settings.js');
 const { createLogger } = require('./logger.js');
-const APP_VERSION = '1.0.0';
+const { validateIpcArgs, isAllowedExternal, isLocalFileUrl, MAX_TEXT } = require('./security.js');
+const { shell } = require('electron');
+const APP_VERSION = '1.0.1';
 const PUBLISHER = 'MD Omar Faruque';
 
 let win = null, toast = null, voiceWin = null, tray = null, toolbar = null, trayClickTimer = null;
@@ -22,7 +24,7 @@ let f7ShortcutOk = false, f8ShortcutOk = false;
 // One F7/F8 press can arrive via globalShortcut (primary) AND the hook
 // (backup); debounce so it toggles once, not start-then-instant-stop.
 const voiceToggleGate = makeToggleDebouncer(700);
-let fallback = false, hookTimer = null, pingTimer = null, lastPong = 0, fbBuffer = '', fbSuppressUntil = 0;
+let fallback = false, fallbackReason = '', hookTimer = null, pingTimer = null, lastPong = 0, fbBuffer = '', fbSuppressUntil = 0;
 let logger = null;
 function log(msg) {
   try {
@@ -90,7 +92,22 @@ function hookExePath() {
   const packaged = path.join(process.resourcesPath || '', 'OkkhorHook.exe');
   return app.isPackaged && fs.existsSync(packaged) ? packaged : path.join(__dirname, 'OkkhorHook.exe');
 }
+
+function guardWindow(w) {
+  if (!w || w.isDestroyed()) return w;
+  w.webContents.setWindowOpenHandler(({ url }) => {
+    if (isAllowedExternal(url)) shell.openExternal(url);
+    else log('blocked window.open');
+    return { action: 'deny' };
+  });
+  w.webContents.on('will-navigate', (e, url) => {
+    if (!isLocalFileUrl(url)) { e.preventDefault(); if (isAllowedExternal(url)) shell.openExternal(url); log('blocked navigation'); }
+  });
+  w.webContents.on('will-attach-webview', (e) => e.preventDefault());
+  return w;
+}
 function sendStatus() {
+  hotkeyStatus['fallback'] = fallback; hotkeyStatus['fallbackReason'] = fallbackReason;
   if (!fallback) { hotkeyStatus['F2'] = hookReady; hotkeyStatus['F7'] = !!(f7ShortcutOk || hookReady); hotkeyStatus['F8'] = !!(f8ShortcutOk || hookReady); }
   if (win && !win.isDestroyed()) {
     win.webContents.send('hotkey-status', hotkeyStatus);
@@ -104,8 +121,9 @@ function createWindow() {
     width: 1080, height: 720, minWidth: 860, minHeight: 600,
     title: 'Okkhor — বাংলা টাইপিং', show: !startMinimized && !settings.startInTray, icon: iconPath(),
     backgroundColor: '#0c1626',
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, allowRunningInsecureContent: false }
   });
+  guardWindow(win);
   Menu.setApplicationMenu(null);
   win.loadFile('index.html');
   win.on('close', (e) => { if (!app.isQuitting) { e.preventDefault(); win.hide(); } });
@@ -125,8 +143,9 @@ function createToast() {
     x: Math.round((width - W) / 2), y: height - H - 18,
     frame: false, transparent: true, alwaysOnTop: true, skipTaskbar: true,
     show: false, resizable: false, hasShadow: false, focusable: false,
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, allowRunningInsecureContent: false }
   });
+  guardWindow(toast);
   toast.setIgnoreMouseEvents(true);
   toast.loadFile('toast.html');
 }
@@ -155,8 +174,9 @@ function createToolbar() {
     width: W, height: H, x: Math.round((width - W) / 2), y: height - H - 14,
     frame: false, transparent: true, alwaysOnTop: true, skipTaskbar: true,
     show: false, resizable: false, hasShadow: false, icon: iconPath(),
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false }
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, allowRunningInsecureContent: false }
   });
+  guardWindow(toolbar);
   toolbar.loadFile('toolbar.html');
   toolbar.on('closed', () => { toolbar = null; });
 }
@@ -185,8 +205,9 @@ function createVoiceWindow() {
     width: W, height: H, x: Math.round((width - W) / 2), y: height - H - 108,
     frame: false, transparent: true, alwaysOnTop: true, skipTaskbar: true,
     show: false, resizable: false, hasShadow: false, focusable: false, icon: iconPath(),
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, backgroundThrottling: false }
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, allowRunningInsecureContent: false, backgroundThrottling: false }
   });
+  guardWindow(voiceWin);
   voiceWin.loadFile('voice-window.html');
   voiceWin.webContents.on('render-process-gone', (e, d) => {
     logError('voice renderer gone: ' + JSON.stringify(d));
@@ -231,6 +252,7 @@ function onModeChanged(m, announce) {
 // the struct fixed, logs everything, and falls back to uiohook word
 // replacement if the helper does not report READY within 5 seconds.
 function startHook() {
+  if (hook && !hook.killed) { log('startHook ignored: already running'); return; }
   if (process.platform !== 'win32' || fallback) { if (!fallback) activateFallback('not-win32'); return; }
   // Kill any stale hook from a previous version/crash BEFORE spawning ours.
   // Two hooks alive = alternating chain front, desynced buffers, garbled
@@ -268,7 +290,7 @@ function startHook() {
         const parts = line.split(/\s+/);
         hookVersion = parts[2] || 'unknown';
         log('hook ready version=' + hookVersion);
-        if (parseInt(hookVersion,10) < 9) log('WARN old hook version=' + hookVersion);
+        if (!(parseInt(hookVersion,10) >= 9)) { logError('incompatible hook version, fallback'); activateFallback('hook-version-incompatible'); return; }
         hookCommand(settings.autocorrect ? 'DICT ON' : 'DICT OFF');
         showToast('Okkhor ready', 'F2 = বাংলা/English যেকোনো জায়গায় • F7 = Voice (F8 backup)', 2200);
         onModeChanged(parts[1] === 'bn' ? 'bn' : 'en', false);
@@ -321,7 +343,7 @@ function toggleMode() {
 // if the helper exe is blocked.
 function activateFallback(reason) {
   if (fallback) return;
-  fallback = true; hookReady = false; clearTimeout(hookTimer);
+  fallback = true; fallbackReason = reason; hookReady = false; clearTimeout(hookTimer);
   log('FALLBACK activated: ' + reason);
   if (hook) { try { hook.kill(); } catch (e) {} hook = null; }
   try {
@@ -454,11 +476,11 @@ app.whenReady().then(() => {
   loadSettings();
   log('Okkhor v' + APP_VERSION + ' starting platform=' + process.platform + ' electron=' + process.versions.electron + ' settings=' + JSON.stringify(settings));
   session.defaultSession.setPermissionRequestHandler((wc, permission, cb) =>
-    cb(permission === 'media' || permission === 'microphone'));
+    cb((permission === 'media' || permission === 'microphone') && voiceWin && !voiceWin.isDestroyed() && wc === voiceWin.webContents));
   // getUserMedia also consults the CHECK handler; without it Chromium can
   // deny the hidden/never-focused voice window before requesting.
   session.defaultSession.setPermissionCheckHandler((wc, permission) =>
-    permission === 'media' || permission === 'microphone');
+    (permission === 'media' || permission === 'microphone') && voiceWin && !voiceWin.isDestroyed() && wc === voiceWin.webContents);
   createWindow();
   createToast();
   createToolbar();
@@ -484,6 +506,7 @@ app.whenReady().then(() => {
 });
 app.on('before-quit', () => {
   app.isQuitting = true;
+  clearInterval(pingTimer); clearTimeout(hookTimer); clearTimeout(toastTimer); clearTimeout(trayClickTimer);
   hookCommand('QUIT');
   if (hook) { try { hook.kill('SIGKILL'); } catch (e) {} }
 });
@@ -511,21 +534,43 @@ async function pasteAtCursor(text) {
   return true;
 }
 
-// ---- IPC ----
-ipcMain.handle('get-hotkey-status', () => hotkeyStatus);
-ipcMain.handle('get-mode', () => mode);
-ipcMain.handle('toggle-mode', () => { toggleMode(); return true; });
-ipcMain.handle('toggle-voice', () => { toggleVoice('button'); return true; });
-ipcMain.handle('open-main', () => { hideToolbar(); if (win && !win.isDestroyed()) { win.show(); win.focus(); } return true; });
-ipcMain.handle('hide-toolbar', () => { hideToolbar(); return true; });
-ipcMain.handle('quit-app', () => { app.isQuitting = true; app.quit(); return true; });
-ipcMain.handle('retry-hotkeys', () => { registerBackups(); log('retry-hotkeys fallback=' + fallback); return hotkeyStatus; });
-ipcMain.handle('minimize-to-tray', () => {
+// ---- IPC (sender + argument validated; renderer is untrusted) ----
+const IPC_KIND = { 'voice-status':'voiceStatus','voice-done':'text','set-settings':'settings','save-file':'text','transcribe':'transcribe' };
+const IPC_WINDOWS = { 'voice-status':['voice'],'voice-done':['voice'],'transcribe':['voice','main'],
+  'toggle-mode':['main','toolbar'],'toggle-voice':['main','toolbar'],'open-main':['toolbar'],'hide-toolbar':['toolbar'],
+  'quit-app':['main','toolbar'] };
+function senderKind(e) {
+  const wc = e && e.sender;
+  if (win && !win.isDestroyed() && wc === win.webContents) return 'main';
+  if (toolbar && !toolbar.isDestroyed() && wc === toolbar.webContents) return 'toolbar';
+  if (voiceWin && !voiceWin.isDestroyed() && wc === voiceWin.webContents) return 'voice';
+  if (toast && !toast.isDestroyed() && wc === toast.webContents) return 'toast';
+  return null;
+}
+function handle(channel, fn) {
+  ipcMain.handle(channel, (e, ...args) => {
+    const kind = senderKind(e);
+    const allowed = IPC_WINDOWS[channel] || ['main'];
+    if (!kind || !allowed.includes(kind)) { logError('IPC rejected sender channel=' + channel); throw new Error('IPC sender not allowed'); }
+    const err = validateIpcArgs(IPC_KIND[channel] || 'none', args);
+    if (err) { logError('IPC rejected args channel=' + channel + ' reason=' + err); throw new Error('Invalid IPC arguments'); }
+    return fn(e, ...args);
+  });
+}
+handle('get-hotkey-status', () => hotkeyStatus);
+handle('get-mode', () => mode);
+handle('toggle-mode', () => { toggleMode(); return true; });
+handle('toggle-voice', () => { toggleVoice('button'); return true; });
+handle('open-main', () => { hideToolbar(); if (win && !win.isDestroyed()) { win.show(); win.focus(); } return true; });
+handle('hide-toolbar', () => { hideToolbar(); return true; });
+handle('quit-app', () => { app.isQuitting = true; app.quit(); return true; });
+handle('retry-hotkeys', () => { registerBackups(); log('retry-hotkeys fallback=' + fallback); return hotkeyStatus; });
+handle('minimize-to-tray', () => {
   if (win) win.hide();
   showToast('Okkhor tray-তে আছে', 'যেকোনো জায়গায় F2 = বাংলা/English, F7 = Voice (F8 backup)', 2000);
   return true;
 });
-ipcMain.handle('voice-status', (e, s) => {
+handle('voice-status', (e, s) => {
   log('voice-status: ' + s);
   if (s === 'listening') { voiceActive = true; showToast('শুনছি… বাংলায় বলুন', 'থামাতে আবার F7 চাপুন', 60000); }
   else if (s && s.startsWith('error:')) {
@@ -539,7 +584,7 @@ ipcMain.handle('voice-status', (e, s) => {
   } else { voiceActive = false; hideVoiceWindow(); }
   return true;
 });
-ipcMain.handle('voice-done', async (e, text) => {
+handle('voice-done', async (e, text) => {
   voiceActive = false;
   hideVoiceWindow();
   clearTimeout(toastTimer);
@@ -549,15 +594,15 @@ ipcMain.handle('voice-done', async (e, text) => {
   else showToast('কিছু শোনা যায়নি', 'আবার F7 চেপে mic-এর কাছে বাংলায় বলুন', 3200);
   return true;
 });
-ipcMain.handle('get-settings', () => settings);
-ipcMain.handle('set-settings', (e, patch) => {
+handle('get-settings', () => settings);
+handle('set-settings', (e, patch) => {
   settings = mergeSettings(settings, patch);
   saveSettings();
   applySettings();
   log('settings updated: ' + JSON.stringify(settings));
   return settings;
 });
-ipcMain.handle('get-diagnostics', () => ({
+handle('get-diagnostics', () => ({
   version: APP_VERSION,
   hookVersion, hookReady, fallback, mode, voiceActive,
   platform: process.platform, electron: process.versions.electron,
@@ -565,22 +610,24 @@ ipcMain.handle('get-diagnostics', () => ({
   logFile: logger ? logger.file : path.join(app.getPath('userData'), 'okkhor.log'),
   hotkeys: hotkeyStatus, settings
 }));
-ipcMain.handle('clear-logs', () => {
+handle('clear-logs', () => {
   try { if (!logger) logger = createLogger(app.getPath('userData')); logger.clear(); return true; }
   catch (e) { return false; }
 });
-ipcMain.handle('open-log-folder', () => {
+handle('open-log-folder', () => {
   try { require('electron').shell.openPath(app.getPath('userData')); return true; }
   catch (e) { logError('open log folder: ' + e.message); return false; }
 });
-ipcMain.handle('save-file', async (e, text) => {
+handle('save-file', async (e, text) => {
   const r = await dialog.showSaveDialog(win, { title: 'Save Bangla text', defaultPath: 'okkhor.txt', filters: [{ name: 'Text', extensions: ['txt'] }] });
   if (r.canceled || !r.filePath) return null;
   fs.writeFileSync(r.filePath, text, 'utf8'); return r.filePath;
 });
-ipcMain.handle('open-file', async () => {
+handle('open-file', async () => {
   const r = await dialog.showOpenDialog(win, { title: 'Open text file', filters: [{ name: 'Text', extensions: ['txt'] }], properties: ['openFile'] });
   if (r.canceled || !r.filePaths.length) return null;
+  const st = fs.statSync(r.filePaths[0]);
+  if (st.size > MAX_TEXT) throw new Error('File too large (max 1 MB)');
   return fs.readFileSync(r.filePaths[0], 'utf8');
 });
 
@@ -610,7 +657,7 @@ function getRecognizer() {
   return recognizer;
 }
 let transcribeChain = Promise.resolve();
-ipcMain.handle('transcribe', (e, buf, isFinal) => {
+handle('transcribe', (e, buf, isFinal) => {
   // Serialize decodes: a partial and the final must never run the native
   // recognizer concurrently, and the final must see a clean state.
   const run = () => transcribeInner(buf, isFinal);

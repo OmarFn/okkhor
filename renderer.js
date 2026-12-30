@@ -187,7 +187,8 @@ function renderHotkeyStatus(s){
   const el=document.getElementById('hotkeyStatus'); if(!el||!s) return;
   const f=(k)=>s[k]?''+k:k+' ✗';
   let t='Hotkey: '+f('F2')+' • '+f('F7')+' • Backup: '+f('F8')+' • '+f('Control+Shift+B')+' • '+f('Control+Shift+V');
-  if(!s['F2']||!s['F7']) t+=' — Keyboard hook এখনো চালু হয়নি। একটু অপেক্ষা করুন, না হলে app বন্ধ করে আবার চালু করুন। Laptop-এ Fn+F2/Fn+F7 লাগতে পারে।';
+  if(s.fallback) t+=' — Backup mode ('+(s.fallbackReason||'hook unavailable')+'): word শেষে Space দিলে বাংলা হবে, live typing নয়।';
+  else if(!s['F2']||!s['F7']) t+=' — Keyboard hook এখনো চালু হয়নি। একটু অপেক্ষা করুন, না হলে app বন্ধ করে আবার চালু করুন। Laptop-এ Fn+F2/Fn+F7 লাগতে পারে।';
   el.textContent=t;
 }
 if(window.banglaOmar&&window.banglaOmar.getHotkeyStatus){

@@ -1,6 +1,6 @@
 {
   "name": "okkhor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Okkhor (অক্ষর) v1.0.0 - Avro Phonetic Bangla typing for Windows. F2 Bangla/English anywhere, F7 offline voice (F8 backup), tray mini toolbar. Based on the BanglaOmar engine. Publisher: MD Omar Faruque",
   "main": "main.js",
   "author": "MD Omar Faruque",

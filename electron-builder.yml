@@ -17,6 +17,7 @@ files:
   - voice-util.js
   - settings.js
   - logger.js
+  - security.js
   - toolbar.html
   - node_modules/sherpa-onnx-node/**/*
   - node_modules/sherpa-onnx-win-x64/**/*

@@ -5,6 +5,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { redactLog } = require('./security.js');
 
 function createLogger(dir, opts) {
   const o = opts || {};
@@ -27,7 +28,7 @@ function createLogger(dir, opts) {
   }
 
   function write(level, msg) {
-    const line = new Date().toISOString() + ' [' + level + '] ' + String(msg) + '\n';
+    const line = new Date().toISOString() + ' [' + level + '] ' + redactLog(msg) + '\n';
     try { console.log(line.trimEnd()); } catch (e) {}
     try {
       if (!dirReady) {

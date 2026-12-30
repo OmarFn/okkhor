@@ -108,6 +108,8 @@ window.BanglaVoice = (function () {
       if(onStatus) onStatus('🎤 শুনছি… বাংলায় বলুন (offline)। থামাতে F7 আবার চাপুন।');
     }catch(e){
       cleanup(); chunks=[];
+      const map={NotAllowedError:'Microphone permission denied. Windows Settings > Privacy > Microphone e Okkhor allow korun.',NotFoundError:'Microphone paoa jayni. Mic lagiye abar chesta korun.',NotReadableError:'Microphone onno app bebohar korche. Sei app bondho kore abar chesta korun.',AbortError:'Microphone start bondho hoye geche. Abar F7 chapun.'};
+      if(e&&map[e.name]) throw new Error(map[e.name]);
       throw e;
     }finally{ starting=false; }
   }
