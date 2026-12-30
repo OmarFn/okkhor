@@ -27,7 +27,7 @@ npm run dist   # Windows installer; required files না থাকলে পর
 ## Build from source (required files)
 Fresh checkout থেকে installer বানাতে এই ফাইলগুলো লাগবে (binary বলে git-এ নেই):
 - `OkkhorHook.exe` — `powershell -File tools/build-hook.ps1` দিয়ে `Hook.cs` থেকে build করুন (.NET Framework csc)।
-- `model-bn/` voice model (sherpa-onnx Bangla Zipformer, ~73 MB) — `tools/fetch-model.ps1 -ZipPath <portable.zip>` অথবা নিজে বসান; SHA-256 `tools/check-build-files.js`-এ pinned, `npm run check-build` দিয়ে যাচাই করুন।
+- `model-bn/` voice model (sherpa-onnx Bangla Zipformer, ~73 MB) — `tools/fetch-model.ps1` চালান (Hugging Face SayedShaun/bangla-zipformer-onnx int8, pinned revision থেকে download হবে, CC BY-SA 4.0); SHA-256 `tools/check-build-files.js`-এ pinned, `npm run check-build` দিয়ে যাচাই করুন।
 - `assets/` fonts/icon ও `build/icon.*` — repo-র release/portable build থেকে নিন।
 Privacy: voice transcript কখনো log-এ লেখা হয় না (শুধু দৈর্ঘ্য); editor auto-save এই ডিভাইসেই থাকে, Settings থেকে বন্ধ ও local data/log মোছা যায়।
 
