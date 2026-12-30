@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>অক্ষর Okkhor — F2 চাপুন, বাংলায় লিখুন যেকোনো জায়গায়</title>
+<meta name="description" content="Okkhor: Windows-এর জন্য Avro Phonetic বাংলা টাইপিং। F2 দিয়ে যেকোনো app-এ বাংলা/English, F7 offline voice typing। Publisher: MD Omar Faruque">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Tiro+Bangla&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101c3a;--navy2:#16264d;--ivory:#faf6ec;--paper:#fffdf8;--ink:#1c2438;--mut:#5c6579;--line:#e7ddc8;--gold:#c9a227;--accent:#2563eb}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:"Tiro Bangla",serif;background:var(--ivory);color:var(--ink);overflow-x:clip}
+h1,h2,h3,.btn,.nav,.price{font-family:"Baloo Da 2","Manrope",sans-serif}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:20;background:rgba(16,28,58,.96);color:#fff;backdrop-filter:blur(8px)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:18px;padding:12px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+.logo .mark{width:38px;height:38px;border-radius:10px;background:var(--ivory);color:var(--navy);display:grid;place-items:center;font-size:24px}
+.nav nav{margin-left:auto;display:flex;gap:20px;font-size:15px}
+.nav nav a{opacity:.88}.nav nav a:hover{opacity:1;color:#f2d57e}
+.btn{display:inline-block;padding:13px 26px;border-radius:12px;font-weight:700;font-size:17px;transition:.2s}
+.btn-gold{background:linear-gradient(135deg,#e3c565,#c9a227);color:#231a02;box-shadow:0 10px 26px rgba(201,162,39,.35)}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.45);color:#fff}
+.btn-navy{background:var(--navy);color:#fff}
+.hero{background:radial-gradient(900px 480px at 85% -10%,#27407c,transparent),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;position:relative;overflow:hidden}
+.hero-in{max-width:1180px;margin:auto;padding:70px 20px 80px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.kicker{letter-spacing:.18em;font-size:13px;color:#f2d57e;font-family:Manrope,sans-serif;font-weight:700}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.15;margin:14px 0}
+.hero h1 .hl{color:#f2d57e}
+.hero p{font-size:19px;line-height:1.75;color:#dbe3f5;max-width:34em}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.keys{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;font-family:Manrope,sans-serif;font-size:14px}
+.key{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-bottom-width:3px;border-radius:9px;padding:7px 13px}
+.key b{color:#f2d57e}
+/* app window mock, matches real UI: navy sidebar + ivory flat content */
+.app{background:var(--paper);border-radius:16px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.45);color:var(--ink);animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.app-bar{background:#e9e2d0;padding:9px 14px;display:flex;gap:7px;align-items:center;font-family:Manrope,sans-serif;font-size:13px;color:var(--mut)}
+.dot{width:11px;height:11px;border-radius:50%}
+.app-body{display:grid;grid-template-columns:150px 1fr;min-height:340px}
+.side{background:var(--navy);color:#cdd8f2;padding:18px 14px;font-family:"Baloo Da 2",sans-serif}
+.side .brand{color:#fff;font-weight:800;font-size:19px;margin-bottom:4px}
+.side .sub{font-size:11px;opacity:.75;line-height:1.5;margin-bottom:18px}
+.side a{display:block;padding:9px 11px;border-radius:9px;font-size:15px;margin-bottom:4px}
+.side a.on{background:rgba(255,255,255,.13);color:#fff}
+.main{padding:22px;background:var(--ivory)}
+.main h3{font-size:21px;margin-bottom:6px}
+.main .hint{color:var(--mut);font-size:15px;margin-bottom:16px}
+.editor{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;min-height:110px;font-size:20px;line-height:1.7}
+.caret{display:inline-block;width:2px;height:1.05em;background:var(--accent);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.mode{display:flex;gap:8px;margin-top:14px;font-family:Manrope,sans-serif;font-size:13px}
+.pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px}
+.pill.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+section{max-width:1180px;margin:auto;padding:74px 20px}
+.sec-k{letter-spacing:.16em;font-size:13px;color:var(--gold);font-family:Manrope,sans-serif;font-weight:800}
+h2{font-size:clamp(30px,4.4vw,44px);margin:10px 0 12px;color:var(--navy)}
+.lead{color:var(--mut);font-size:18px;line-height:1.75;max-width:44em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:36px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(16,28,58,.12)}
+.card .ic{width:52px;height:52px;border-radius:13px;background:var(--navy);color:#f2d57e;display:grid;place-items:center;font-family:Manrope,sans-serif;font-weight:800;font-size:17px;margin-bottom:16px}
+.card h3{font-size:20px;color:var(--navy);margin-bottom:8px}
+.card p{color:var(--mut);line-height:1.7}
+.demo{background:var(--navy);border-radius:20px;color:#fff;padding:38px;margin-top:10px}
+.demo .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-family:Manrope,sans-serif}
+.typebox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:16px 20px;font-size:20px;min-width:260px;flex:1}
+.arrow{color:#f2d57e;font-size:26px}
+.pricing{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:36px}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:30px;position:relative}
+.plan.hot{border:2px solid var(--gold);box-shadow:0 22px 50px rgba(201,162,39,.2)}
+.badge{position:absolute;top:-14px;left:24px;background:var(--gold);color:#231a02;font-family:Manrope,sans-serif;font-weight:800;font-size:13px;padding:5px 13px;border-radius:999px}
+.plan h3{color:var(--navy);font-size:21px}
+.price{font-size:40px;font-weight:800;color:var(--navy);margin:12px 0 4px}
+.price small{font-size:16px;color:var(--mut)}
+.plan ul{list-style:none;margin:18px 0 24px;line-height:2;color:var(--mut)}
+.plan li::before{content:"✓ ";color:var(--gold);font-weight:800}
+.plan .btn{display:block;text-align:center}
+.note{margin-top:16px;color:var(--mut);font-size:15px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+summary{font-family:"Baloo Da 2",sans-serif;font-weight:700;font-size:18px;color:var(--navy);cursor:pointer}
+details p{color:var(--mut);line-height:1.75;margin-top:10px}
+footer{background:var(--navy);color:#cdd8f2;padding:44px 20px;text-align:center;line-height:1.9}
+footer b{color:#fff;font-family:"Baloo Da 2",sans-serif}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr}.nav nav{display:none}.app-body{grid-template-columns:110px 1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="nav">
+<a class="logo" href="#"><span class="mark">অ</span> অক্ষর <span style="font-family:Manrope;font-size:15px;opacity:.8">Okkhor</span></a>
+<nav><a href="#features">বৈশিষ্ট্য</a><a href="#demo">কীভাবে কাজ করে</a><a href="#pricing">দাম</a><a href="#faq">জিজ্ঞাসা</a></nav>
+<a class="btn btn-gold" style="padding:9px 18px;font-size:15px" href="https://github.com/OmarFn/okkhor/releases">Download</a>
+</div></header>
+
+<div class="hero"><div class="hero-in">
+<div>
+<div class="kicker">WINDOWS BANGLA TYPING · AVRO PHONETIC</div>
+<h1><span class="hl">F2</span> চাপুন,<br>বাংলায় লিখুন<br>যেকোনো জায়গায়।</h1>
+<p>Word, Facebook, WhatsApp, browser, যেকোনো app-এ English keyboard দিয়েই বাংলা লিখুন। সঙ্গে offline voice typing, internet ছাড়াই। আলাদা layout মুখস্থ করার ঝামেলা নেই, যেভাবে উচ্চারণ, সেভাবেই লিখুন।</p>
+<div class="cta">
+<a class="btn btn-gold" href="https://github.com/OmarFn/okkhor/releases">Windows-এর জন্য Download</a>
+<a class="btn btn-ghost" href="https://wa.me/8801791454136" target="_blank" rel="noopener">WhatsApp-এ কিনুন</a>
+</div>
+<div class="keys"><span class="key"><b>F2</b> বাংলা / English</span><span class="key"><b>F7</b> Voice typing</span><span class="key"><b>F8</b> Voice backup</span></div>
+</div>
+<div class="app" aria-label="Okkhor app preview">
+<div class="app-bar"><span class="dot" style="background:#e05252"></span><span class="dot" style="background:#e3c565"></span><span class="dot" style="background:#4caf7d"></span><span style="margin-left:8px">Okkhor — বাংলা টাইপিং</span></div>
+<div class="app-body">
+<div class="side"><div class="brand">Okkhor</div><div class="sub">Avro Phonetic · Voice<br>Publisher: MD Omar Faruque</div>
+<a class="on">Dashboard</a><a>Layout</a><a>Settings</a></div>
+<div class="main"><h3>বাংলা চালু আছে</h3><div class="hint">যেকোনো app-এ গিয়ে লিখতে শুরু করুন। F2 চাপলে English।</div>
+<div class="editor"><span id="typed"></span><span class="caret"></span></div>
+<div class="mode"><span class="pill on">বাংলা</span><span class="pill">English</span><span class="pill">F7 Voice</span></div>
+</div></div></div>
+</div></div>
+
+<section id="features" class="reveal">
+<div class="sec-k">FEATURES</div><h2>কেন অক্ষর?</h2>
+<p class="lead">বাংলা টাইপিংয়ের সবচেয়ে সহজ পথ, প্রতিদিনের কাজের জন্য বানানো, হালকা আর দ্রুত।</p>
+<div class="grid">
+<div class="card"><div class="ic">F2</div><h3>যেকোনো জায়গায় বাংলা</h3><p>একটা key চাপলেই পুরো Windows জুড়ে বাংলা/English বদলে যায়। কোনো overlay নেই, লেখা সরাসরি cursor-এর জায়গায় বসে।</p></div>
+<div class="card"><div class="ic">F7</div><h3>Offline voice typing</h3><p>বললেই বাংলা লেখা। Internet লাগে না, আপনার কথা আপনার PC-তেই থাকে, বাইরে যায় না।</p></div>
+<div class="card"><div class="ic">749</div><h3>স্মার্ট dictionary</h3><p>749 শব্দের autocorrect dictionary, সাধারণ ভুল নিজে নিজে ঠিক করে দেয়।</p></div>
+<div class="card"><div class="ic">Tray</div><h3>Tray mini toolbar</h3><p>System tray থেকে এক ক্লিকে mode দেখুন আর বদলান। ছোট, পরিষ্কার, কাজের সময় বিরক্ত করে না।</p></div>
+<div class="card"><div class="ic">Avro</div><h3>পরিচিত Avro Phonetic</h3><p>যে layout-এ অভ্যস্ত, ঠিক সেটাই। নতুন করে কিছু শেখার দরকার নেই।</p></div>
+<div class="card"><div class="ic">BD</div><h3>বাংলাদেশের জন্য বানানো</h3><p>চাঁপাইনবাবগঞ্জ থেকে বানানো, বাংলা ব্যবহারকারীর আসল সমস্যা বুঝে। Support বাংলাতেই।</p></div>
+</div></section>
+
+<section id="demo" class="reveal" style="padding-top:0">
+<div class="demo"><div class="sec-k">HOW IT WORKS</div>
+<h2 style="color:#fff">উচ্চারণ অনুযায়ী লিখুন, বাংলা হয়ে যাবে</h2>
+<div class="row" style="margin-top:24px">
+<div class="typebox" id="demoEn">ami banglay gan gai</div><div class="arrow">→</div>
+<div class="typebox" id="demoBn" style="font-family:'Tiro Bangla'">আমি বাংলায় গান গাই</div>
+</div></div></section>
+
+<section id="pricing" class="reveal" style="padding-top:0">
+<div class="sec-k">PRICING</div><h2>দাম</h2>
+<p class="lead">একবার কিনুন, সারাজীবন ব্যবহার করুন। <!-- Omar: দাম বদলাতে নিচের টাকার অঙ্কগুলো edit করুন --></p>
+<div class="pricing">
+<div class="plan"><h3>Free Trial</h3><div class="price">৳0</div><ul><li>F2 বাংলা টাইপিং</li><li>Avro Phonetic layout</li><li>৭ দিনের trial</li></ul><a class="btn btn-navy" href="https://github.com/OmarFn/okkhor/releases">Download করুন</a></div>
+<div class="plan hot"><span class="badge">সবচেয়ে জনপ্রিয়</span><h3>Lifetime</h3><div class="price">৳499 <small>/ একবার</small></div><ul><li>সব feature, সারাজীবন</li><li>F7 offline voice typing</li><li>749-word dictionary</li><li>সব update free</li><li>বাংলায় support</li></ul><a class="btn btn-gold" href="https://wa.me/8801791454136?text=Okkhor%20Lifetime%20kinte%20chai" target="_blank" rel="noopener">WhatsApp-এ কিনুন</a></div>
+<div class="plan"><h3>Office / Team</h3><div class="price">৳1,999 <small>/ ৫টি PC</small></div><ul><li>Lifetime-এর সবকিছু</li><li>৫টি computer-এ license</li><li>Priority support</li></ul><a class="btn btn-navy" href="https://wa.me/8801791454136?text=Okkhor%20Office%20kinte%20chai" target="_blank" rel="noopener">যোগাযোগ করুন</a></div>
+</div>
+<p class="note">Payment: bKash / Nagad, WhatsApp-এ যোগাযোগ করলেই বিস্তারিত পাবেন: 01791-454136</p>
+</section>
+
+<section id="faq" class="reveal" style="padding-top:0">
+<div class="sec-k">FAQ</div><h2>সাধারণ জিজ্ঞাসা</h2>
+<details><summary>কোন Windows-এ চলবে?</summary><p>Windows 10 ও 11 (64-bit)। Install করতে admin লাগে না, নিজের user account-এই বসে।</p></details>
+<details><summary>Voice typing-এ internet লাগবে?</summary><p>না। F7 voice পুরোপুরি offline, আপনার PC-তেই চলে।</p></details>
+<details><summary>আমার লেখা কি কোথাও পাঠানো হয়?</summary><p>না। অক্ষর আপনার টাইপ করা লেখা বা voice কোথাও পাঠায় না।</p></details>
+<details><summary>কীভাবে কিনব?</summary><p>WhatsApp করুন 01791-454136 নম্বরে। bKash/Nagad-এ payment-এর পর license পেয়ে যাবেন।</p></details>
+<details><summary>SmartScreen warning দেখালে?</summary><p>নতুন software বলে Windows মাঝে মাঝে warning দেখায়। More info → Run anyway চাপলেই install হবে।</p></details>
+</section>
+
+<footer>
+<b>অক্ষর · Okkhor</b><br>
+Publisher: MD Omar Faruque · চাঁপাইনবাবগঞ্জ, বাংলাদেশ<br>
+WhatsApp: 01791-454136 · <a href="https://github.com/OmarFn/okkhor" style="color:#f2d57e">GitHub</a><br>
+<span style="font-size:14px;opacity:.75">© 2026 MD Omar Faruque. সর্বস্বত্ব সংরক্ষিত।</span>
+</footer>
+<script>
+const lines=["আমি বাংলায় গান গাই।","F2 চাপলেই বাংলা চালু।","বললেই লেখা হয়ে যায়।"];
+const el=document.getElementById('typed');let li=0,ci=0,del=false;
+(function tick(){const s=lines[li];el.textContent=s.slice(0,ci);
+if(!del){ci++;if(ci>s.length){del=true;return setTimeout(tick,1600)}}
+else{ci--;if(ci===0){del=false;li=(li+1)%lines.length}}
+setTimeout(tick,del?34:95)})();
+const pairs=[["ami banglay gan gai","আমি বাংলায় গান গাই"],["dhonnobad","ধন্যবাদ"],["kemon acho","কেমন আছো"],["bangladesh amar desh","বাংলাদেশ আমার দেশ"]];
+let pi=0;setInterval(()=>{pi=(pi+1)%pairs.length;document.getElementById('demoEn').textContent=pairs[pi][0];document.getElementById('demoBn').textContent=pairs[pi][1]},2600);
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
+</script>
+</body>
+</html>

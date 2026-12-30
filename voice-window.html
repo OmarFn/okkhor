@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>Okkhor Voice</title>
+<style>
+@font-face{font-family:'Tiro Bangla';src:url('assets/TiroBangla-Regular.ttf')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tiro Bangla',serif;background:transparent;overflow:hidden}
+.pill{margin:6px;height:64px;border-radius:8px;display:flex;align-items:center;gap:12px;padding:0 20px;
+  background:rgba(12,22,38,.97);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 30px rgba(0,0,0,.4);color:#eef2f7}
+to{transform:none;opacity:1}}
+.mic{width:10px;height:10px;border-radius:50%;background:#e5534b;flex:0 0 10px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.txt{flex:1;min-width:0}
+.title{font-size:17px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:12.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars{display:flex;align-items:flex-end;gap:3px;height:26px}
+.bars i{width:4px;height:5px;border-radius:2px;background:#1fa97a;transition:height .08s}
+</style></head>
+<body>
+<!-- Voice pill: visible (showInactive, focusable:false in main) so Chromium
+     grants/runs mic capture and Omar sees it listening, but it never steals
+     the cursor from the app he is typing in. F7 starts/stops (F8 backup); final text is
+     pasted at the cursor by the main process. -->
+<div class="pill">
+  <div class="mic"></div>
+  <div class="txt"><div class="title" id="title">শুনছি… বাংলায় বলুন</div>
+  <div class="sub" id="sub">থামাতে আবার F7 চাপুন</div></div>
+  <div class="bars" id="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<script src="voice-util.js"></script>
+<script src="voice.js"></script>
+<script>
+let finalText = '', busy = false, queuedToggle = false;
+const titleEl = document.getElementById('title'), subEl = document.getElementById('sub');
+const bars = [...document.querySelectorAll('#bars i')];
+function setLevel(l){
+  bars.forEach((b,i)=>{ b.style.height = (5 + Math.abs(Math.sin(Date.now()/130+i)) * l * 20) + 'px'; });
+}
+async function startVoice() {
+  if (window.BanglaVoice.active) return;
+  finalText = '';
+  titleEl.textContent = 'Mic চালু হচ্ছে…'; subEl.textContent = 'একটু অপেক্ষা করুন';
+  try {
+    await window.BanglaVoice.start({
+      baseText: '',
+      onStatus: function (m) {
+        // Decode/model errors must reach the main process toast, not die
+        // in this window (v8.1.0 no-op onStatus = silent F8 failure).
+        if (m && m.indexOf('error:') === 0) window.banglaOmar.voiceStatus(m);
+        else if (m) subEl.textContent = m;
+      },
+      onLevel: setLevel,
+      onText: function (txt) { finalText = txt; titleEl.textContent = txt; }
+    });
+    titleEl.textContent = 'শুনছি… বাংলায় বলুন'; subEl.textContent = 'থামাতে আবার F7 চাপুন';
+    window.banglaOmar.voiceStatus('listening');
+  } catch (e) {
+    titleEl.textContent = 'Voice হয়নি'; subEl.textContent = e.message;
+    window.banglaOmar.voiceStatus('error:' + e.message);
+  }
+}
+async function stopVoice() {
+  if (!window.BanglaVoice.active) { window.banglaOmar.voiceStatus('idle'); return; }
+  titleEl.textContent = 'লেখা তৈরি হচ্ছে…'; subEl.textContent = 'offline model কাজ করছে';
+  try {
+    await window.BanglaVoice.stop(); // final decode fills finalText via onText
+  } catch (e) {
+    window.banglaOmar.voiceStatus('error:' + e.message);
+    return;
+  }
+  const text = (finalText || '').trim();
+  finalText = '';
+  window.banglaOmar.voiceDone(text);
+}
+async function toggle() {
+  // Serialize start/stop: an F8 press during mic startup or final decode
+  // is queued and applied next, instead of racing the state machine.
+  if (busy) { queuedToggle = !queuedToggle; return; }
+  busy = true;
+  try {
+    if (window.BanglaVoice.active) await stopVoice(); else await startVoice();
+  } finally {
+    busy = false;
+    if (queuedToggle) { queuedToggle = false; toggle(); }
+  }
+}
+window.banglaOmar.onVoiceCmd(function (cmd) {
+  if (cmd === 'start') { if (!window.BanglaVoice.active) toggle(); }
+  else if (cmd === 'stop') { if (window.BanglaVoice.active) toggle(); }
+  else toggle();
+});
+</script></body></html>

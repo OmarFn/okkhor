@@ -1,0 +1,18 @@
+{
+  "name": "okkhor",
+  "version": "1.0.0",
+  "description": "Okkhor (অক্ষর) v1.0.0 - Avro Phonetic Bangla typing for Windows. F2 Bangla/English anywhere, F7 offline voice (F8 backup), tray mini toolbar. Based on the BanglaOmar engine. Publisher: MD Omar Faruque",
+  "main": "main.js",
+  "author": "MD Omar Faruque",
+  "license": "MIT",
+  "dependencies": {
+    "sherpa-onnx-node": "2.0.4",
+    "sherpa-onnx-win-x64": "2.0.4",
+    "uiohook-napi": "^1.5.5"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "sync-dict": "node tools/sync-hook-dict.js",
+    "check-dict": "node tools/sync-hook-dict.js --check"
+  }
+}

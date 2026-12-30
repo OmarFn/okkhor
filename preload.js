@@ -1,0 +1,28 @@
+const { contextBridge, ipcRenderer } = require('electron');
+contextBridge.exposeInMainWorld('banglaOmar', {
+  saveFile: (t) => ipcRenderer.invoke('save-file', t),
+  openFile: () => ipcRenderer.invoke('open-file'),
+  transcribe: (b, isFinal) => ipcRenderer.invoke('transcribe', b, !!isFinal),
+  getHotkeyStatus: () => ipcRenderer.invoke('get-hotkey-status'),
+  getMode: () => ipcRenderer.invoke('get-mode'),
+  toggleMode: () => ipcRenderer.invoke('toggle-mode'),
+  retryHotkeys: () => ipcRenderer.invoke('retry-hotkeys'),
+  minimizeToTray: () => ipcRenderer.invoke('minimize-to-tray'),
+  toggleVoice: () => ipcRenderer.invoke('toggle-voice'),
+  openMain: () => ipcRenderer.invoke('open-main'),
+  hideToolbar: () => ipcRenderer.invoke('hide-toolbar'),
+  quitApp: () => ipcRenderer.invoke('quit-app'),
+  onToolbarHide: (cb) => ipcRenderer.on('toolbar-hide', () => cb()),
+  voiceStatus: (s) => ipcRenderer.invoke('voice-status', s),
+  voiceDone: (t) => ipcRenderer.invoke('voice-done', t),
+  onHotkeyStatus: (cb) => ipcRenderer.on('hotkey-status', (e, s) => cb(s)),
+  onMode: (cb) => ipcRenderer.on('mode', (e, m) => cb(m)),
+  onToast: (cb) => ipcRenderer.on('toast', (e, d) => cb(d)),
+  onToastHide: (cb) => ipcRenderer.on('toast-hide', () => cb()),
+  onVoiceCmd: (cb) => ipcRenderer.on('voice-cmd', (e, cmd) => cb(cmd)),
+  getSettings: () => ipcRenderer.invoke('get-settings'),
+  setSettings: (patch) => ipcRenderer.invoke('set-settings', patch),
+  getDiagnostics: () => ipcRenderer.invoke('get-diagnostics'),
+  openLogFolder: () => ipcRenderer.invoke('open-log-folder'),
+  onSettings: (cb) => ipcRenderer.on('settings', (e, s) => cb(s))
+});

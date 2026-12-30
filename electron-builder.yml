@@ -1,0 +1,51 @@
+appId: com.omar.okkhor
+copyright: Copyright (c) MD Omar Faruque
+productName: Okkhor
+directories:
+  output: dist
+files:
+  - main.js
+  - preload.js
+  - index.html
+  - renderer.js
+  - voice-window.html
+  - toast.html
+  - transliterate.js
+  - styles.css
+  - package.json
+  - voice.js
+  - voice-util.js
+  - settings.js
+  - logger.js
+  - toolbar.html
+  - node_modules/sherpa-onnx-node/**/*
+  - node_modules/sherpa-onnx-win-x64/**/*
+  - '!node_modules/sherpa-onnx-linux-x64/**/*'
+  - build/icon.png
+  - assets/**/*
+  - node_modules/uiohook-napi/dist/**/*
+  - node_modules/uiohook-napi/package.json
+  - node_modules/uiohook-napi/prebuilds/win32-x64/**/*
+  - node_modules/node-gyp-build/**/*
+asarUnpack:
+  - node_modules/sherpa-onnx-node/**/*
+  - node_modules/sherpa-onnx-win-x64/**/*
+  - node_modules/uiohook-napi/**/*
+extraResources:
+  - from: model-bn
+    to: model-bn
+  - from: build/icon.png
+    to: icon.png
+  - from: OkkhorHook.exe
+    to: OkkhorHook.exe
+win:
+  target: nsis
+  icon: build/icon.ico
+  signAndEditExecutable: false
+nsis:
+  artifactName: Okkhor-Setup-${version}.${ext}
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Okkhor

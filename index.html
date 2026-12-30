@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okkhor — বাংলা টাইপিং</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="assets/icon.png" alt="" class="brand-mark">
+      <div><div class="brand-name">Okkhor</div><div class="brand-sub">Avro Phonetic · Voice<br>Publisher: MD Omar Faruque</div></div>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-page="home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></svg>Dashboard</button>
+      <button class="nav-item" data-page="layout"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>Layout</button>
+      <button class="nav-item" data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>Settings</button>
+    </nav>
+    <div class="side-foot">
+      <div class="side-status"><span class="dot" id="sideDot"></span><span id="sideMode">English mode</span></div>
+      <div class="side-ver">Version 10.1.0 · MD Omar Faruque</div>
+    </div>
+  </aside>
+
+  <main class="content">
+    <header class="topbar">
+      <div><h1 id="pageTitle">Dashboard</h1><p class="top-sub">System-wide Bangla typing for Windows</p></div>
+      <div class="spacer"></div>
+      <div id="modeBadge" class="mode-badge">English</div>
+      <button id="darkBtn" class="btn ghost" title="Dark / Light">Theme</button>
+      <button id="trayBtn" class="btn ghost" title="Window লুকিয়ে system tray-তে রাখুন">Minimize to tray</button>
+    </header>
+
+    <section class="page active" id="page-home">
+      <div class="feature-list">
+        <div class="feature">
+          <kbd>F2</kbd>
+          <div><strong>Bangla / English — anywhere</strong><p>Word, Messenger, browser — যেখানে cursor, সেখানেই Avro Phonetic বাংলা। আবার F2 চাপলে English। কোনো overlay নেই।</p></div>
+          <button id="overlayBtn" class="btn">Toggle (F2)</button>
+        </div>
+        <div class="feature">
+          <kbd>F7</kbd>
+          <div><strong>Offline Bangla voice typing</strong><p>Kontho-র মতো system-wide voice। Internet লাগবে না, লেখা cursor-এর জায়গাতেই বসবে। F8 backup।</p></div>
+          <button id="voiceBtn" class="btn primary" title="F7 (F8 backup)">Start voice</button>
+        </div>
+        <div class="feature">
+          <kbd>Tray</kbd>
+          <div><strong>Runs in the system tray</strong><p>Window বন্ধ করলেও F2/F7 চলবে। Tray icon-এ double-click করলে mini toolbar, right-click-এ সব option।</p></div>
+        </div>
+      </div>
+
+      <div id="hotkeyStatus" class="status-bar">Hotkey check হচ্ছে…</div>
+
+      <div class="editor-card">
+        <div class="editor-head">
+          <div class="modes">
+            <button data-mode="phonetic" class="mode active">Avro Phonetic</button>
+            <button data-mode="bangla" class="mode">বাংলা সরাসরি</button>
+            <button data-mode="english" class="mode">English</button>
+          </div>
+          <div class="spacer"></div>
+          <label class="fontctl">Font <input type="range" id="fontRange" min="16" max="40" value="22"></label>
+          <button id="copyBtn" class="btn ghost">Copy</button>
+          <button id="saveBtn" class="btn ghost">Save</button>
+          <button id="openBtn" class="btn ghost">Open</button>
+          <button id="clearBtn" class="btn ghost danger-text">Clear</button>
+        </div>
+        <textarea id="editor" placeholder="এখানে লিখুন — ami bhalO achi লিখে দেখুন" spellcheck="false"></textarea>
+        <div class="meta"><span id="count">0 শব্দ • 0 অক্ষর</span><span id="savedNote"></span></div>
+      </div>
+      <div id="status" class="status">Phonetic mode: ইংরেজি অক্ষরে লিখুন, বাংলা হয়ে যাবে। যেমন: ami bhalO achi</div>
+    </section>
+
+    <section class="page" id="page-layout">
+      <section class="card keyboard">
+        <div class="card-head"><strong>বাংলা কিবোর্ড</strong><button id="kbToggle" class="btn ghost">লুকান</button></div>
+        <div id="kbRows"></div>
+      </section>
+      <section class="card help">
+        <div class="card-head"><strong>Avro Phonetic নিয়ম</strong></div>
+        <div class="help-grid">
+          <div>ami → আমি<br>tumi → তুমি<br>kemon achO → কেমন আছো<br>bangla → বাংলা<br>bhalO / bhalo → ভালো<br>Bangladeshe → বাংলাদেশে</div>
+          <div>c=চ ch=ছ kh=খ gh=ঘ j=জ z=য jh=ঝ th=থ dh=ধ ph/f=ফ bh/v=ভ sh/S=শ Sh=ষ<br>T=ট D=ড N=ণ R=ড় Rh=ঢ় Ng=ঙ NG=ঞ ng=ং<br>o=অ (omor → অমর) O=ও/ো (Omar → ওমর)<br>I/ee=ঈ/ী U=ঊ/ূ oo=উ/ু OI=ঐ/ৈ OU=ঔ/ৌ rri=ঋ/ৃ</div>
+          <div>যুক্তাক্ষর: kk=ক্ক st=স্ত nd=ন্দ kkh/kx=ক্ষ gg=জ্ঞ chh=চ্ছ (ichha → ইচ্ছা)<br>y=য়/য-ফলা w=ব-ফলা rr=রেফ (korrmo → কর্ম)<br>ং = ng • ঁ = ^ • ঃ = : • হসন্ত = ,, • break = ` • ৎ = t`` • ৳ = $<br>সংখ্যা: 2026 → ২০২৬ • দাঁড়ি: . → ।</div>
+          <div>Hotkey: <b>F2</b> বাংলা/English, <b>F7</b> voice (<b>F8</b> backup, Ctrl+Shift+B / Ctrl+Shift+V)।<br>Laptop-এ কাজ না করলে <b>Fn+F2 / Fn+F7</b> চাপুন বা Fn Lock চালু করুন।</div>
+        </div>
+      </section>
+    </section>
+
+    <section class="page" id="page-settings">
+      <section class="card" id="settingsPanel">
+        <div class="card-head"><strong>Settings</strong><span class="card-sub">পরিবর্তন সঙ্গে সঙ্গে save ও apply হবে</span></div>
+        <div class="settings-list">
+          <label class="setting"><span>Mode toast<small>F2 চাপলে ছোট notification</small></span><input type="checkbox" id="setToast"></label>
+          <label class="setting"><span>Voice punctuation<small>দাঁড়ি, কমা, প্রশ্নবোধক নিজে বসবে</small></span><input type="checkbox" id="setPunct"></label>
+          <label class="setting"><span>Dictionary autocorrect<small>749 শব্দ: bhalo → ভালো, Omar → ওমর</small></span><input type="checkbox" id="setDict"></label>
+          <label class="setting"><span>Windows চালু হলে শুরু<small>Tray-তে minimized অবস্থায়</small></span><input type="checkbox" id="setLogin"></label>
+          <label class="setting"><span>শুরুতে tray-তে থাকুন<small>Main window না খুলে tray-তে</small></span><input type="checkbox" id="setTray"></label>
+          <label class="setting"><span>Reduce motion<small>Animation কমিয়ে শান্ত UI</small></span><input type="checkbox" id="setMotion"></label>
+        </div>
+        <div class="diag-row">
+          <button id="diagBtn" class="btn">Diagnostics</button>
+          <button id="logBtn" class="btn ghost">Log folder</button>
+          <span id="diagText" class="diag-text"></span>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
+<script>
+document.querySelectorAll('.nav-item').forEach(function(b){
+  b.onclick=function(){
+    document.querySelectorAll('.nav-item').forEach(function(x){x.classList.toggle('active',x===b);});
+    document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id==='page-'+b.dataset.page);});
+    document.getElementById('pageTitle').textContent=b.textContent.trim();
+  };
+});
+</script>
+<script src="transliterate.js"></script>
+<script src="voice-util.js"></script>
+<script src="voice.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

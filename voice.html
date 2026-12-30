@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Okkhor Voice Typing — বাংলা ভয়েস টাইপিং</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;background:#0f172a;color:#e2e8f0;min-height:100vh}
+  header{display:flex;align-items:center;gap:14px;padding:18px 22px;background:#111827;border-bottom:1px solid #1f2937}
+  .logo{width:52px;height:52px;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center;font-size:30px;font-weight:700;flex:none}
+  h1{margin:0;font-size:26px} header p{margin:2px 0 0;color:#94a3b8}
+  main{max-width:900px;margin:0 auto;padding:22px}
+  .mic-wrap{text-align:center;margin:10px 0 18px}
+  #micBtn{width:132px;height:132px;border-radius:50%;border:0;background:#dc2626;color:#fff;font-size:54px;cursor:pointer;box-shadow:0 10px 30px rgba(220,38,38,.45);transition:transform .15s,background .15s}
+  #micBtn:hover{transform:scale(1.04)}
+  #micBtn.listening{background:#16a34a;animation:pulse 1.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.55)}100%{box-shadow:0 0 0 34px rgba(22,163,74,0)}}
+  #status{min-height:28px;text-align:center;color:#fbbf24;font-size:17px;margin:12px 0}
+  textarea{width:100%;min-height:300px;border:1px solid #334155;border-radius:14px;background:#020617;color:#f8fafc;padding:18px;font:inherit;font-size:24px;line-height:1.7;resize:vertical}
+  textarea:focus{outline:2px solid #16a34a}
+  .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  button.action{border:1px solid #334155;background:#1e293b;color:#e2e8f0;border-radius:10px;padding:12px 18px;font:inherit;font-size:17px;cursor:pointer}
+  button.action:hover{background:#334155}
+  .hint{margin-top:18px;background:#111827;border:1px solid #1f2937;border-radius:12px;padding:14px 16px;color:#cbd5e1;line-height:1.8}
+  .hint b{color:#fff}
+  select{font:inherit;padding:10px;border-radius:10px;background:#1e293b;color:#e2e8f0;border:1px solid #334155}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">ব</div>
+  <div><h1>Okkhor Voice Typing</h1><p>বাংলা (বাংলাদেশ) • bn-BD • Chrome / Edge-এ চলবে</p></div>
+</header>
+<main>
+  <div class="mic-wrap">
+    <button id="micBtn" title="Voice typing শুরু/থামান" aria-label="Voice typing">🎤</button>
+    <div id="status">মাইক বাটনে চাপ দিয়ে বাংলায় বলুন। Mic permission Allow করুন, internet লাগবে।</div>
+    <label>ভাষা:
+      <select id="lang">
+        <option value="bn-BD" selected>বাংলা — বাংলাদেশ (bn-BD)</option>
+        <option value="bn-IN">বাংলা — ভারত (bn-IN)</option>
+        <option value="en-US">English (en-US)</option>
+      </select>
+    </label>
+  </div>
+  <textarea id="transcript" placeholder="আপনার বলা বাংলা এখানে লেখা হবে…" spellcheck="false"></textarea>
+  <div class="row">
+    <button class="action" id="copyBtn">📋 Copy</button>
+    <button class="action" id="downloadBtn">💾 Save .txt</button>
+    <button class="action" id="clearBtn">🗑 Clear</button>
+  </div>
+  <div class="hint">
+    <b>কীভাবে ব্যবহার করবেন:</b> এই পেজ Chrome বা Microsoft Edge-এ খুলুন → বড় মাইক বাটনে চাপ দিন → Mic <b>Allow</b> করুন → বাংলায় বলুন। লেখা এলে <b>Copy</b> করে Okkhor app-এ Paste করুন।<br>
+    <b>কাজ না করলে:</b> internet চেক করুন, browser-এর address bar-এর তালা আইকন থেকে Microphone Allow করুন। বিকল্প: Okkhor app-এর editor-এ ক্লিক করে Windows-এর <b>Win+H</b> চেপে dictation ব্যবহার করুন (Settings → Time &amp; language → Speech-এ বাংলা থাকলে সবচেয়ে ভালো)।
+  </div>
+</main>
+<script>
+(function(){
+  var micBtn=document.getElementById('micBtn');
+  var statusEl=document.getElementById('status');
+  var box=document.getElementById('transcript');
+  var langSel=document.getElementById('lang');
+  box.value=localStorage.getItem('bo-voice-text')||'';
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var recog=null,listening=false,base='',finalText='',wantListen=false,restartTimer=null;
+  function setStatus(t){statusEl.textContent=t;}
+  function save(){localStorage.setItem('bo-voice-text',box.value);}
+  box.addEventListener('input',save);
+  if(!SR){
+    setStatus('⚠️ এই browser-এ voice recognition নেই। Google Chrome বা Microsoft Edge-এ এই পেজ খুলুন।');
+    micBtn.disabled=true; micBtn.style.opacity=.5;
+  }
+  function start(){
+    recog=new SR();
+    recog.lang=langSel.value;            // default bn-BD
+    recog.continuous=true;
+    recog.interimResults=true;
+    recog.maxAlternatives=1;
+    base=box.value && !/\s$/.test(box.value) ? box.value+' ' : box.value;
+    finalText='';
+    recog.onstart=function(){
+      listening=true; micBtn.classList.add('listening'); micBtn.textContent='⏹';
+      setStatus('🎤 শুনছি… বাংলায় বলুন। থামাতে আবার বাটনে চাপ দিন।');
+    };
+    recog.onresult=function(e){
+      var interim='';
+      for(var i=e.resultIndex;i<e.results.length;i++){
+        if(e.results[i].isFinal) finalText+=e.results[i][0].transcript.trim()+' ';
+        else interim+=e.results[i][0].transcript;
+      }
+      box.value=base+finalText+interim; save();
+    };
+    recog.onerror=function(e){
+      if(e.error==='not-allowed'||e.error==='service-not-allowed'){
+        wantListen=false;
+        setStatus('⚠️ Mic permission বন্ধ। Address bar-এর তালা আইকন → Microphone → Allow করে আবার চেষ্টা করুন।');
+      }else if(e.error==='no-speech'){
+        setStatus('🎤 কিছু শোনা যায়নি, আবার বলুন…');
+      }else if(e.error==='network'){
+        setStatus('⚠️ Network error: internet চেক করে আবার মাইক বাটনে চাপ দিন। Chrome/Edge ব্যবহার করুন।');
+      }else{
+        setStatus('⚠️ Voice error: '+e.error+'। আবার চেষ্টা করুন, অথবা Win+H dictation ব্যবহার করুন।');
+      }
+    };
+    recog.onend=function(){
+      listening=false; micBtn.classList.remove('listening'); micBtn.textContent='🎤';
+      box.value=(base+finalText).trim() ? (base+finalText) : box.value; save();
+      if(wantListen){ // Chrome মাঝে মাঝে নিজে থামে, চালু রাখি
+        restartTimer=setTimeout(function(){ if(wantListen){ try{start();}catch(err){} } },350);
+      }else{
+        setStatus('থেমেছে। Copy করে Okkhor app-এ Paste করুন, অথবা আবার মাইক চাপুন।');
+      }
+    };
+    try{recog.start();}catch(err){setStatus('⚠️ শুরু হয়নি: '+err.message);}
+  }
+  micBtn.onclick=function(){
+    if(!SR)return;
+    if(listening||wantListen){
+      wantListen=false; clearTimeout(restartTimer);
+      if(recog)try{recog.stop();}catch(err){}
+      return;
+    }
+    wantListen=true; start();
+  };
+  langSel.onchange=function(){
+    if(wantListen){ wantListen=false; if(recog)try{recog.stop();}catch(err){}
+      setTimeout(function(){wantListen=true;start();},450); }
+  };
+  document.getElementById('copyBtn').onclick=async function(){
+    try{await navigator.clipboard.writeText(box.value);setStatus('✅ Copy হয়ে গেছে, Okkhor app-এ Paste করুন।');}
+    catch(err){box.select();document.execCommand('copy');setStatus('✅ Copy হয়ে গেছে।');}
+  };
+  document.getElementById('downloadBtn').onclick=function(){
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([box.value],{type:'text/plain;charset=utf-8'}));
+    a.download='okkhor-voice.txt';a.click();URL.revokeObjectURL(a.href);
+  };
+  document.getElementById('clearBtn').onclick=function(){
+    if(box.value&&!confirm('সব লেখা মুছে ফেলবেন?'))return;
+    box.value='';base='';finalText='';save();box.focus();
+  };
+})();
+</script>
+</body>
+</html>
