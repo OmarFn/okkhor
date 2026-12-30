@@ -20,7 +20,7 @@
     </nav>
     <div class="side-foot">
       <div class="side-status"><span class="dot" id="sideDot"></span><span id="sideMode">English mode</span></div>
-      <div class="side-ver">Version 10.1.0 · MD Omar Faruque</div>
+      <div class="side-ver">Okkhor 1.0.0 · Engine: BanglaOmar 10.1.0<br>MD Omar Faruque</div>
     </div>
   </aside>
 
@@ -98,11 +98,14 @@
           <label class="setting"><span>Dictionary autocorrect<small>749 শব্দ: bhalo → ভালো, Omar → ওমর</small></span><input type="checkbox" id="setDict"></label>
           <label class="setting"><span>Windows চালু হলে শুরু<small>Tray-তে minimized অবস্থায়</small></span><input type="checkbox" id="setLogin"></label>
           <label class="setting"><span>শুরুতে tray-তে থাকুন<small>Main window না খুলে tray-তে</small></span><input type="checkbox" id="setTray"></label>
+          <label class="setting"><span>Editor auto-save<small>লেখা এই ডিভাইসেই সংরক্ষণ হবে (localStorage), কোথাও upload হয় না। শেয়ার করা PC-তে বন্ধ রাখুন</small></span><input type="checkbox" id="setAutosave"></label>
           <label class="setting"><span>Reduce motion<small>Animation কমিয়ে শান্ত UI</small></span><input type="checkbox" id="setMotion"></label>
         </div>
         <div class="diag-row">
           <button id="diagBtn" class="btn">Diagnostics</button>
           <button id="logBtn" class="btn ghost">Log folder</button>
+          <button id="clearLogsBtn" class="btn ghost">Log মুছুন</button>
+          <button id="clearDataBtn" class="btn ghost danger-text">সব local data মুছুন</button>
           <span id="diagText" class="diag-text"></span>
         </div>
       </section>

@@ -13,6 +13,14 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "sync-dict": "node tools/sync-hook-dict.js",
-    "check-dict": "node tools/sync-hook-dict.js --check"
+    "check-dict": "node tools/sync-hook-dict.js --check",
+    "start": "electron .",
+    "check-build": "node tools/check-build-files.js",
+    "dist": "node tools/check-build-files.js && electron-builder --win nsis",
+    "pack": "node tools/check-build-files.js && electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "24.13.3"
   }
 }

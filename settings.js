@@ -9,14 +9,15 @@ const DEFAULT_SETTINGS = Object.freeze({
   autocorrect: true,        // dictionary words (ami -> আমি) in hook+editor+fallback
   launchAtLogin: false,     // Windows login item, starts in tray (--minimized)
   startInTray: false,       // hide main window on launch
-  reduceMotion: false,      // calmer UI animation
+  reduceMotion: false,
+  editorAutosave: true,    // editor text kept in localStorage on this device      // calmer UI animation
   darkMode: true,           // premium dark theme by default in v9
   editorFontSize: 24,
   voiceMaxSeconds: 30       // final decode cap (partial uses last 12s)
 });
 
 const BOOL_KEYS = ['showToast', 'voicePunctuation', 'autocorrect',
-  'launchAtLogin', 'startInTray', 'reduceMotion', 'darkMode'];
+  'launchAtLogin', 'startInTray', 'reduceMotion', 'darkMode', 'editorAutosave'];
 
 function clampInt(v, min, max, fallback) {
   const n = typeof v === 'number' ? v : Number(v);

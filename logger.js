@@ -41,8 +41,21 @@ function createLogger(dir, opts) {
     } catch (e) { /* never throw */ }
   }
 
+  // Retention: drop rotated logs older than retentionDays (default 7).
+  try {
+    const cutoff = Date.now() - (o.retentionDays || 7) * 86400000;
+    for (let i = 1; i <= keep; i++) {
+      const f = file + '.' + i;
+      try { if (fs.existsSync(f) && fs.statSync(f).mtimeMs < cutoff) fs.unlinkSync(f); } catch (e) {}
+    }
+  } catch (e) {}
+  function clear() {
+    try { if (fs.existsSync(file)) fs.truncateSync(file, 0); } catch (e) {}
+    for (let i = 1; i <= keep; i++) { try { if (fs.existsSync(file + '.' + i)) fs.unlinkSync(file + '.' + i); } catch (e) {} }
+    size = 0;
+  }
   return {
-    file,
+    file, clear,
     info: (m) => write('INFO', m),
     warn: (m) => write('WARN', m),
     error: (m) => write('ERROR', m),

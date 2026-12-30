@@ -3,7 +3,8 @@
 Windows-এর জন্য Avro Phonetic বাংলা টাইপিং। **F2** চাপলেই যেকোনো app-এ বাংলা/English, **F7** offline voice typing (F8 backup), tray mini toolbar, 749-word autocorrect dictionary।
 
 Website: https://omarfn.github.io/okkhor/
-Download: https://github.com/OmarFn/okkhor/releases
+Download: শিগগির আসছে (coming soon) — প্রথম Release এখনো publish হয়নি। ততক্ষণ portable build WhatsApp-এ চাইলে পাঠানো হবে।
+Releases: https://github.com/OmarFn/okkhor/releases
 কিনতে / support: WhatsApp 01791-454136
 
 Publisher: **MD Omar Faruque**
@@ -18,10 +19,17 @@ Okkhor v1.0.0 is based on the BanglaOmar v10.1.0 engine, rebranded for sale.
 
 ## Develop
 ```bash
+npm ci
 npm test
-npx electron-builder --win nsis   # Windows installer (Windows বা wine লাগবে)
+npm run dist   # Windows installer; required files না থাকলে পরিষ্কার error দিয়ে থামবে
 ```
-Voice model (`model-bn/`, sherpa-onnx) repo-তে রাখা হয়নি আকারের জন্য; release build-এ bundle হয়।
+
+## Build from source (required files)
+Fresh checkout থেকে installer বানাতে এই ফাইলগুলো লাগবে (binary বলে git-এ নেই):
+- `OkkhorHook.exe` — `powershell -File tools/build-hook.ps1` দিয়ে `Hook.cs` থেকে build করুন (.NET Framework csc)।
+- `model-bn/` voice model (sherpa-onnx Bangla Zipformer, ~73 MB) — `tools/fetch-model.ps1 -ZipPath <portable.zip>` অথবা নিজে বসান; SHA-256 `tools/check-build-files.js`-এ pinned, `npm run check-build` দিয়ে যাচাই করুন।
+- `assets/` fonts/icon ও `build/icon.*` — repo-র release/portable build থেকে নিন।
+Privacy: voice transcript কখনো log-এ লেখা হয় না (শুধু দৈর্ঘ্য); editor auto-save এই ডিভাইসেই থাকে, Settings থেকে বন্ধ ও local data/log মোছা যায়।
 
 ## License
 MIT — Copyright (c) 2026 MD Omar Faruque

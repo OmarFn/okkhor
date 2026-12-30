@@ -427,6 +427,7 @@ function updateTray() {
     { type: 'separator' },
     { label: 'Okkhor v' + APP_VERSION + (fallback ? ' (backup mode)' : ''), enabled: false },
     { label: 'Log folder খুলুন', click: () => { try { require('electron').shell.openPath(app.getPath('userData')); } catch (e) { logError('open log folder: ' + e.message); } } },
+    { label: 'Log মুছুন (clear logs)', click: () => { try { if (!logger) logger = createLogger(app.getPath('userData')); logger.clear(); } catch (e) {} } },
     { label: 'বন্ধ করুন', click: () => { app.isQuitting = true; app.quit(); } }
   ]));
 }
@@ -543,7 +544,7 @@ ipcMain.handle('voice-done', async (e, text) => {
   hideVoiceWindow();
   clearTimeout(toastTimer);
   if (toast && !toast.isDestroyed()) toast.hide();
-  log('voice-done text=' + JSON.stringify(text || ''));
+  log('voice-done chars=' + (text ? text.trim().length : 0)); // never log transcript content
   if (text && text.trim()) { await pasteAtCursor(text.trim() + ' '); showToast('Voice লেখা বসেছে', text.trim().slice(0, 80), 2200); }
   else showToast('কিছু শোনা যায়নি', 'আবার F7 চেপে mic-এর কাছে বাংলায় বলুন', 3200);
   return true;
@@ -564,6 +565,10 @@ ipcMain.handle('get-diagnostics', () => ({
   logFile: logger ? logger.file : path.join(app.getPath('userData'), 'okkhor.log'),
   hotkeys: hotkeyStatus, settings
 }));
+ipcMain.handle('clear-logs', () => {
+  try { if (!logger) logger = createLogger(app.getPath('userData')); logger.clear(); return true; }
+  catch (e) { return false; }
+});
 ipcMain.handle('open-log-folder', () => {
   try { require('electron').shell.openPath(app.getPath('userData')); return true; }
   catch (e) { logError('open log folder: ' + e.message); return false; }
@@ -632,6 +637,6 @@ async function transcribeInner(buf, isFinal) {
   // Model gives bare words; add danda/comma/question on the final text
   // (partials stay bare so marks do not flicker while speaking).
   const text = (isFinal && settings.voicePunctuation) ? punctuate(raw) : raw;
-  log('transcribe samples=' + samples.length + ' final=' + !!isFinal + ' text=' + JSON.stringify(text));
+  log('transcribe samples=' + samples.length + ' final=' + !!isFinal + ' chars=' + text.length); // never log transcript content
   return text;
 }

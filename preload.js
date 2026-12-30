@@ -24,5 +24,6 @@ contextBridge.exposeInMainWorld('banglaOmar', {
   setSettings: (patch) => ipcRenderer.invoke('set-settings', patch),
   getDiagnostics: () => ipcRenderer.invoke('get-diagnostics'),
   openLogFolder: () => ipcRenderer.invoke('open-log-folder'),
+  clearLogs: () => ipcRenderer.invoke('clear-logs'),
   onSettings: (cb) => ipcRenderer.on('settings', (e, s) => cb(s))
 });

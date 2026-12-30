@@ -4,7 +4,8 @@ const countEl = document.getElementById('count');
 let mode = localStorage.getItem('bo-mode') || 'phonetic';
 
 // restore autosave
-editor.value = localStorage.getItem('bo-text') || '';
+let autosaveOn = localStorage.getItem('bo-autosave') !== '0';
+editor.value = autosaveOn ? (localStorage.getItem('bo-text') || '') : '';
 if (localStorage.getItem('bo-dark') === '0') document.body.classList.remove('dark');
 const fontRange = document.getElementById('fontRange');
 fontRange.value = localStorage.getItem('bo-font') || 24;
@@ -15,8 +16,8 @@ function updateCount() {
   const t = editor.value.trim();
   const words = t ? t.split(/\s+/).length : 0;
   countEl.textContent = words + ' শব্দ • ' + editor.value.length + ' অক্ষর';
-  localStorage.setItem('bo-text', editor.value);
-  document.getElementById('savedNote').textContent = editor.value ? 'Auto-saved ✓' : '';
+  if (autosaveOn) localStorage.setItem('bo-text', editor.value); else localStorage.removeItem('bo-text');
+  document.getElementById('savedNote').textContent = editor.value ? (autosaveOn ? 'Auto-saved on this device ✓' : 'Auto-save বন্ধ') : '';
 }
 editor.addEventListener('input', updateCount); updateCount();
 
@@ -196,13 +197,14 @@ if(window.banglaOmar&&window.banglaOmar.getHotkeyStatus){
 // ---- v9 settings panel + diagnostics ----
 (function initSettings(){
   const map={setToast:'showToast',setPunct:'voicePunctuation',setDict:'autocorrect',
-    setLogin:'launchAtLogin',setTray:'startInTray',setMotion:'reduceMotion'};
+    setLogin:'launchAtLogin',setTray:'startInTray',setMotion:'reduceMotion',setAutosave:'editorAutosave'};
   function applyToUI(s){
     if(!s) return;
     for(const [id,key] of Object.entries(map)){
       const el=document.getElementById(id); if(el) el.checked=!!s[key];
     }
     document.body.classList.toggle('reduce-motion',!!s.reduceMotion);
+    if(typeof s.editorAutosave==='boolean'){ autosaveOn=s.editorAutosave; localStorage.setItem('bo-autosave',autosaveOn?'1':'0'); if(!autosaveOn) localStorage.removeItem('bo-text'); updateCount(); }
     if(window.BanglaPhonetic) BanglaPhonetic.setAutocorrect(s.autocorrect!==false);
     if(typeof s.darkMode==='boolean'){
       document.body.classList.toggle('dark',s.darkMode);
@@ -235,6 +237,10 @@ if(window.banglaOmar&&window.banglaOmar.getHotkeyStatus){
     }catch(e){ el.textContent='Diagnostics error: '+e.message; }
   };
   if(logBtn) logBtn.onclick=()=>{ if(window.banglaOmar) window.banglaOmar.openLogFolder(); };
+  const clb=document.getElementById('clearLogsBtn');
+  if(clb) clb.onclick=async()=>{ if(window.banglaOmar&&window.banglaOmar.clearLogs){ await window.banglaOmar.clearLogs(); setStatus('Log মুছে ফেলা হয়েছে।'); } };
+  const cdb=document.getElementById('clearDataBtn');
+  if(cdb) cdb.onclick=()=>{ ['bo-text','bo-mode','bo-dark','bo-font','bo-autosave'].forEach(k=>localStorage.removeItem(k)); editor.value=''; updateCount(); setStatus('সব local data মুছে ফেলা হয়েছে।'); };
   document.getElementById('darkBtn').addEventListener('click',()=>{
     if(window.banglaOmar&&window.banglaOmar.setSettings)
       window.banglaOmar.setSettings({darkMode:document.body.classList.contains('dark')}).catch(()=>{});
