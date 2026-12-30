@@ -1,0 +1,41 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Build hook from source
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File tools/build-hook.ps1
+      - name: Check required build files (model/icons/fonts must be present)
+        run: node tools/check-build-files.js
+      - name: Build installer
+        run: npx electron-builder --win nsis
+      - name: Smoke check packaged files
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem dist/Okkhor-Setup-*.exe | Select-Object -First 1
+          if (-not $exe) { throw 'Installer not produced' }
+          Write-Host "Installer: $($exe.Name) $($exe.Length) bytes"
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Get-FileHash dist/Okkhor-Setup-*.exe -Algorithm SHA256 | ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" } | Out-File -Encoding ascii dist/SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: |
+            dist/Okkhor-Setup-*.exe
+            dist/SHA256SUMS.txt
