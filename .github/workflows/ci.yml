@@ -1,0 +1,37 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Dependency audit (production)
+        run: npm audit --omit=dev --audit-level=high
+      - name: Build hook from source
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File tools/build-hook.ps1
+      - name: Fetch voice model (pinned, CC BY-SA 4.0)
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File tools/fetch-model.ps1
+      - run: node tools/check-build-files.js
+      - name: Build installer
+        run: npx electron-builder --win nsis --publish never
+      - name: Smoke check packaged files
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem dist/Okkhor-Setup-*.exe | Select-Object -First 1
+          if (-not $exe) { throw 'Installer not produced' }
+          Write-Host "Installer: $($exe.Name) $($exe.Length) bytes"
