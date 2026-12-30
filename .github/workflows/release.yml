@@ -25,7 +25,7 @@ jobs:
       - name: Check required build files (model/icons/fonts must be present)
         run: node tools/check-build-files.js
       - name: Build installer
-        run: npx electron-builder --win nsis
+        run: npx electron-builder --win nsis --publish never
       - name: Smoke check packaged files
         shell: pwsh
         run: |
