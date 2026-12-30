@@ -16,6 +16,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Dependency audit (production)
+        run: npm audit --omit=dev --audit-level=high
       - name: Build hook from source
         shell: pwsh
         run: powershell -ExecutionPolicy Bypass -File tools/build-hook.ps1
