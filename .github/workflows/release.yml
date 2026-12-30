@@ -19,6 +19,9 @@ jobs:
       - name: Build hook from source
         shell: pwsh
         run: powershell -ExecutionPolicy Bypass -File tools/build-hook.ps1
+      - name: Fetch voice model (pinned Hugging Face revision)
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File tools/fetch-model.ps1
       - name: Check required build files (model/icons/fonts must be present)
         run: node tools/check-build-files.js
       - name: Build installer
