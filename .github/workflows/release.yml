@@ -43,4 +43,6 @@ jobs:
         with:
           files: |
             dist/Okkhor-Setup-*.exe
+            dist/Okkhor-Setup-*.exe.blockmap
+            dist/latest.yml
             dist/SHA256SUMS.txt
