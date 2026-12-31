@@ -1,21 +1,23 @@
 # অক্ষর · Okkhor
 
-Windows-এর জন্য Avro Phonetic বাংলা টাইপিং। **F2** চাপলেই যেকোনো app-এ বাংলা/English, **F7** offline voice typing (F8 backup), tray mini toolbar, 749-word autocorrect dictionary।
+Windows-এর জন্য Avro Phonetic বাংলা টাইপিং। নিজের পছন্দের shortcut চাপলেই যেকোনো app-এ বাংলা/English, offline voice typing, tray mini toolbar, 749-word autocorrect dictionary, auto-update।
 
 Website: https://omarfn.github.io/okkhor/
-Download: Okkhor-Setup-1.0.1.exe — https://github.com/OmarFn/okkhor/releases/tag/v1.0.1
+Download: Okkhor-Setup-1.0.2.exe — https://github.com/OmarFn/okkhor/releases/tag/v1.0.2
 Releases: https://github.com/OmarFn/okkhor/releases
 কিনতে / support: WhatsApp 01791-454136
 
 Publisher: **MD Omar Faruque**
 
-Okkhor v1.0.1 is based on the BanglaOmar v10.1.0 engine, rebranded for sale.
+Okkhor v1.0.2 is based on the BanglaOmar v10.1.0 engine, rebranded for sale.
 
 ## ব্যবহার
-- **F2** — বাংলা / English toggle, যেকোনো জায়গায়, overlay ছাড়া সরাসরি cursor-এ
-- **F7** — offline বাংলা voice typing (internet লাগে না)
-- **F8** — voice backup key
+- **নিজের পছন্দের shortcut** — বাংলা / English toggle, যেকোনো জায়গায়, overlay ছাড়া সরাসরি cursor-এ (default F2, Settings থেকে বদলানো যায়)
+- **Voice shortcut** — offline বাংলা voice typing, internet লাগে না (default F7, backup F8, দুটোই বদলানো যায়)
+- Shortcut বদলাতে Settings-এ button-এ click করে নতুন key combination চাপুন; তিনটি আলাদা হতে হবে, Reset to default-ও আছে
 - Tray icon থেকে mode দেখা ও বদলানো
+- **Auto-update** — app চালু হলে GitHub release-এ নতুন version check হয় (Settings থেকে বন্ধ করা যায়), download progress দেখা যায়, restart করে install আপনার click-এই হয়। Tray/Settings থেকে manually-ও check করা যায়
+- Installer unsigned, তাই Windows SmartScreen warning দেখাতে পারে (More info → Run anyway); signed publisher-এর জন্য paid code-signing certificate লাগবে
 
 ## Develop
 ```bash

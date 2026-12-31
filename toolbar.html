@@ -21,15 +21,16 @@ button:hover{background:rgba(255,255,255,.16)}
 </style></head><body>
 <div class="bar" id="bar">
   <img class="logo" src="assets/icon.png" alt=""><div class="dot" id="dot"></div>
-  <button id="modeBtn" title="F2">English (F2)</button>
-  <button id="voiceBtn" title="F7 (F8 backup)">Voice (F7)</button>
+  <button id="modeBtn">English</button>
+  <button id="voiceBtn">Voice</button>
   <button id="openBtn" title="Main window">খুলুন</button>
   <button id="trayBtn" title="Tray-তে ফেরত">Tray</button>
   <button id="quitBtn" title="বন্ধ করুন">✕</button>
 </div>
 <script>
-const bar=document.getElementById('bar'),modeBtn=document.getElementById('modeBtn'),dot=document.getElementById('dot');
-function setMode(m){const bn=m==='bn';modeBtn.textContent=bn?'বাংলা চালু (F2)':'English (F2)';modeBtn.classList.toggle('bn',bn);dot.classList.toggle('bn',bn);}
+const bar=document.getElementById('bar'),modeBtn=document.getElementById('modeBtn'),voiceBtn=document.getElementById('voiceBtn'),dot=document.getElementById('dot');
+let hk={toggle:'F2',voice:'F7',voiceBackup:'F8'};let curMode='en';
+function setMode(m){curMode=m;const bn=m==='bn';modeBtn.textContent=(bn?'বাংলা চালু':'English')+' ('+hk.toggle+')';modeBtn.title=hk.toggle;voiceBtn.textContent='Voice ('+hk.voice+')';voiceBtn.title=hk.voice+' ('+hk.voiceBackup+' backup)';modeBtn.classList.toggle('bn',bn);dot.classList.toggle('bn',bn);}
 modeBtn.onclick=()=>window.banglaOmar.toggleMode();
 document.getElementById('voiceBtn').onclick=()=>window.banglaOmar.toggleVoice();
 document.getElementById('openBtn').onclick=()=>window.banglaOmar.openMain();
@@ -38,4 +39,5 @@ document.getElementById('quitBtn').onclick=()=>window.banglaOmar.quitApp();
 if(window.banglaOmar.onMode)window.banglaOmar.onMode(setMode);
 if(window.banglaOmar.getMode)window.banglaOmar.getMode().then(setMode).catch(()=>{});
 if(window.banglaOmar.onToolbarHide)window.banglaOmar.onToolbarHide(()=>{bar.classList.add('hide');setTimeout(()=>bar.classList.remove('hide'),240);});
+if(window.banglaOmar&&window.banglaOmar.onHotkeyStatus)window.banglaOmar.onHotkeyStatus(s=>{if(s&&s.hotkeys){hk=s.hotkeys;setMode(curMode);}});
 </script></body></html>

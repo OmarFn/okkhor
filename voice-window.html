@@ -22,7 +22,7 @@ to{transform:none;opacity:1}}
 <div class="pill">
   <div class="mic"></div>
   <div class="txt"><div class="title" id="title">শুনছি… বাংলায় বলুন</div>
-  <div class="sub" id="sub">থামাতে আবার F7 চাপুন</div></div>
+  <div class="sub" id="sub">থামাতে আবার voice shortcut চাপুন</div></div>
   <div class="bars" id="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </div>
 <script src="voice-util.js"></script>
@@ -50,7 +50,7 @@ async function startVoice() {
       onLevel: setLevel,
       onText: function (txt) { finalText = txt; titleEl.textContent = txt; }
     });
-    titleEl.textContent = 'শুনছি… বাংলায় বলুন'; subEl.textContent = 'থামাতে আবার F7 চাপুন';
+    titleEl.textContent = 'শুনছি… বাংলায় বলুন'; subEl.textContent = 'থামাতে আবার voice shortcut চাপুন';
     window.banglaOmar.voiceStatus('listening');
   } catch (e) {
     titleEl.textContent = 'Voice হয়নি'; subEl.textContent = e.message;

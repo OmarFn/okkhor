@@ -126,3 +126,6 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
   line-height:1.85;color:var(--muted);font-family:'Tiro Bangla','Nirmala UI',serif;font-size:14.5px}
 body.reduce-motion *{transition:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.hotkey-btn{min-width:130px;font-family:'Segoe UI',sans-serif}
+.hotkey-btn.recording{border-color:var(--gold);color:var(--gold)}

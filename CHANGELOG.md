@@ -1,3 +1,18 @@
+## 1.0.2 (2026-12-31)
+- Customizable shortcuts: Settings-এ click-to-record করে বাংলা/English toggle,
+  voice ও voice backup-এর hotkey বদলানো যায় (default F2/F7/F8 অপরিবর্তিত)।
+  Validation (function key একা, নয়তো Ctrl/Alt/Super সহ combination; plain
+  letter ও Escape বাতিল), তিনটির মধ্যে conflict detection, registration
+  ব্যর্থ হলে status-এ সত্যি ✗, Reset to default। Custom shortcut থাকলে hook-এর
+  built-in F2/F7/F8 বন্ধ থাকে (KEYS OFF, hook 9.1.0), tray/toast/status-এ
+  chosen key দেখায়।
+- Auto-update (electron-updater 6.8.11, GitHub releases OmarFn/okkhor):
+  startup-এ check (Settings toggle), tray/Settings থেকে manual check,
+  checking/available/downloading %/ready status, install শুধু user-এর
+  restart click-এ। Dev/unpackaged build-এ graceful unavailable status।
+  Release-এ latest.yml ও blockmap upload হয়।
+- Website থেকে F2 promotion সরিয়ে customizable shortcut তুলে ধরা হয়েছে।
+
 ## 1.0.1 (2026-12-31)
 Production hardening.
 

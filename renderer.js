@@ -2,6 +2,16 @@ const editor = document.getElementById('editor');
 const statusEl = document.getElementById('status');
 const countEl = document.getElementById('count');
 let mode = localStorage.getItem('bo-mode') || 'phonetic';
+let currentHotkeys = { toggle: 'F2', voice: 'F7', voiceBackup: 'F8' };
+function hkLabel(a) { return currentHotkeys[a] || a; }
+function renderHotkeyLabels() {
+  document.querySelectorAll('.hk-toggle').forEach(el => el.textContent = hkLabel('toggle'));
+  document.querySelectorAll('.hk-voice').forEach(el => el.textContent = hkLabel('voice'));
+  document.querySelectorAll('.hk-backup').forEach(el => el.textContent = hkLabel('voiceBackup'));
+  const kt = document.getElementById('kbdToggle'); if (kt) kt.textContent = hkLabel('toggle');
+  const kv = document.getElementById('kbdVoice'); if (kv) kv.textContent = hkLabel('voice');
+  document.querySelectorAll('.hotkey-btn').forEach(b => { if (!b.classList.contains('recording')) b.textContent = hkLabel(b.dataset.hotkey); });
+}
 
 // restore autosave
 let autosaveOn = localStorage.getItem('bo-autosave') !== '0';
@@ -140,7 +150,7 @@ fontRange.oninput = () => { editor.style.fontSize = fontRange.value + 'px'; loca
 const voiceBtn = document.getElementById('voiceBtn');
 async function toggleVoice(){
   if(window.BanglaVoice.active){ voiceBtn.textContent='Start voice'; voiceBtn.classList.remove('listening'); try{ await window.BanglaVoice.stop(); }catch(e){ setStatus('Voice error: '+e.message); } editor.focus(); return; }
-  voiceBtn.textContent='Stop (F7)'; voiceBtn.classList.add('listening');
+  voiceBtn.textContent='Stop ('+hkLabel('voice')+')'; voiceBtn.classList.add('listening');
   try{ await window.BanglaVoice.start({baseText:editor.value.trim(),onStatus:setStatus,onText:(t)=>{editor.value=t;updateCount();}}); }
   catch(e){ voiceBtn.textContent='Start voice'; setStatus('Mic পাইনি: '+e.message+' — Windows Settings > Privacy > Microphone চালু করুন।'); }
 }
@@ -150,7 +160,7 @@ voiceBtn.onclick=toggleVoice;
 function setMode(m){
   mode=m; localStorage.setItem('bo-mode',mode); commit();
   document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('active',x.dataset.mode===mode));
-  setStatus(mode==='phonetic'?'বাংলা Avro Phonetic mode (F2)':'English mode (F2)');
+  setStatus(mode==='phonetic'?'বাংলা Avro Phonetic mode ('+hkLabel('toggle')+')':'English mode ('+hkLabel('toggle')+')');
   editor.focus();
 }
 // v5: F2/F7/F8 are owned by the system keyboard hook, even inside this window.
@@ -163,7 +173,7 @@ window.addEventListener('keydown',e=>{
 // Tray + mode buttons
 document.getElementById('trayBtn').onclick=async()=>{
   if(window.banglaOmar){await window.banglaOmar.minimizeToTray();}
-  setStatus('System tray-তে পাঠানো হয়েছে। যেকোনো জায়গায় F2 = বাংলা/English, F7 = Voice (F8 backup)।');
+  setStatus('System tray-তে পাঠানো হয়েছে। যেকোনো জায়গায় '+hkLabel('toggle')+' = বাংলা/English, '+hkLabel('voice')+' = Voice ('+hkLabel('voiceBackup')+' backup)।');
 };
 document.getElementById('overlayBtn').onclick=()=>{
   if(window.banglaOmar)window.banglaOmar.toggleMode();
@@ -175,20 +185,21 @@ if(window.banglaOmar&&window.banglaOmar.onMode){
     if(badge){ badge.textContent=m==='bn'?'বাংলা চালু':'English'; badge.classList.toggle('bn',m==='bn'); }
     const sd=document.getElementById('sideDot'),sm=document.getElementById('sideMode');
     if(sd)sd.classList.toggle('bn',m==='bn'); if(sm)sm.textContent=m==='bn'?'বাংলা mode চালু':'English mode';
-    setStatus(m==='bn'?'বাংলা চালু — যেখানে লিখবেন সেখানেই বাংলা হবে। F2 আবার চাপলে English।'
-                      :'English — F2 চাপলে বাংলা চালু হবে।');
+    setStatus(m==='bn'?'বাংলা চালু — যেখানে লিখবেন সেখানেই বাংলা হবে। '+hkLabel('toggle')+' আবার চাপলে English।'
+                      :'English — '+hkLabel('toggle')+' চাপলে বাংলা চালু হবে।');
   });
   if(window.banglaOmar.getMode)window.banglaOmar.getMode().then(m=>{systemBn=(m==='bn');}).catch(()=>{});
 }
 // Hotkey registration status from main process
 let hotkeyState={};
 function renderHotkeyStatus(s){
-  hotkeyState=s||{}; hookActive = !!hotkeyState['F2']; if (hookActive) commit();
+  hotkeyState=s||{}; hookActive = !!hotkeyState['toggle']; if (hookActive) commit();
+  if (s && s.hotkeys) { currentHotkeys = s.hotkeys; renderHotkeyLabels(); }
   const el=document.getElementById('hotkeyStatus'); if(!el||!s) return;
-  const f=(k)=>s[k]?''+k:k+' ✗';
-  let t='Hotkey: '+f('F2')+' • '+f('F7')+' • Backup: '+f('F8')+' • '+f('Control+Shift+B')+' • '+f('Control+Shift+V');
+  const f=(a)=>hkLabel(a)+(s[a]?'':' ✗ (register হয়নি, অন্য app হয়তো ব্যবহার করছে)');
+  let t='Shortcut: '+f('toggle')+' বাংলা/English • '+f('voice')+' Voice • Backup: '+f('voiceBackup');
   if(s.fallback) t+=' — Backup mode ('+(s.fallbackReason||'hook unavailable')+'): word শেষে Space দিলে বাংলা হবে, live typing নয়।';
-  else if(!s['F2']||!s['F7']) t+=' — Keyboard hook এখনো চালু হয়নি। একটু অপেক্ষা করুন, না হলে app বন্ধ করে আবার চালু করুন। Laptop-এ Fn+F2/Fn+F7 লাগতে পারে।';
+  else if(!s['toggle']||!s['voice']) t+=' — Keyboard hook এখনো চালু হয়নি বা shortcut register হয়নি। একটু অপেক্ষা করুন, না হলে Settings থেকে অন্য shortcut দিন।';
   el.textContent=t;
 }
 if(window.banglaOmar&&window.banglaOmar.getHotkeyStatus){
@@ -198,13 +209,14 @@ if(window.banglaOmar&&window.banglaOmar.getHotkeyStatus){
 // ---- v9 settings panel + diagnostics ----
 (function initSettings(){
   const map={setToast:'showToast',setPunct:'voicePunctuation',setDict:'autocorrect',
-    setLogin:'launchAtLogin',setTray:'startInTray',setMotion:'reduceMotion',setAutosave:'editorAutosave'};
+    setLogin:'launchAtLogin',setTray:'startInTray',setMotion:'reduceMotion',setAutosave:'editorAutosave',setAutoUpdate:'autoCheckUpdates'};
   function applyToUI(s){
     if(!s) return;
     for(const [id,key] of Object.entries(map)){
       const el=document.getElementById(id); if(el) el.checked=!!s[key];
     }
     document.body.classList.toggle('reduce-motion',!!s.reduceMotion);
+    if(s.hotkeys){ currentHotkeys=s.hotkeys; renderHotkeyLabels(); }
     if(typeof s.editorAutosave==='boolean'){ autosaveOn=s.editorAutosave; localStorage.setItem('bo-autosave',autosaveOn?'1':'0'); if(!autosaveOn) localStorage.removeItem('bo-text'); updateCount(); }
     if(window.BanglaPhonetic) BanglaPhonetic.setAutocorrect(s.autocorrect!==false);
     if(typeof s.darkMode==='boolean'){
@@ -252,3 +264,72 @@ if(window.banglaOmar&&window.banglaOmar.getHotkeyStatus){
   });
 })();
 editor.focus();
+
+// ---- customizable shortcut capture + auto-update UI ----
+(function initHotkeysAndUpdates(){
+  const msg=document.getElementById('hotkeyMsg');
+  let recording=null;
+  function stopRecording(){ if(recording){ recording.btn.classList.remove('recording'); recording.btn.textContent=hkLabel(recording.action); recording=null; } }
+  document.querySelectorAll('.hotkey-btn').forEach(btn=>{
+    btn.onclick=()=>{
+      stopRecording();
+      recording={action:btn.dataset.hotkey,btn};
+      btn.classList.add('recording'); btn.textContent='Key চাপুন… (Esc বাতিল)';
+      if(msg) msg.textContent='নতুন shortcut চাপুন: function key একা, নয়তো Ctrl/Alt সহ combination।';
+    };
+  });
+  window.addEventListener('keydown',async e=>{
+    if(!recording) return;
+    e.preventDefault(); e.stopPropagation();
+    const acc=window.OkkhorHotkeys ? OkkhorHotkeys.acceleratorFromEvent(e) : null;
+    if(!acc) return; // modifier-only press, keep waiting
+    const {action,btn}=recording;
+    if(acc==='Escape'){ stopRecording(); if(msg) msg.textContent='Shortcut বদলানো বাতিল।'; return; }
+    const v=OkkhorHotkeys.validateAccelerator(acc);
+    if(!v.ok){ if(msg) msg.textContent='এই shortcut চলবে না: শুধু letter নয়, function key বা Ctrl/Alt সহ combination দিন।'; return; }
+    const conflict=OkkhorHotkeys.findConflict(currentHotkeys,action,v.accelerator);
+    if(conflict){ if(msg) msg.textContent=v.accelerator+' ইতিমধ্যে অন্য কাজে ব্যবহার হচ্ছে। আলাদা shortcut দিন।'; return; }
+    stopRecording();
+    const next={...currentHotkeys}; next[action]=v.accelerator;
+    if(window.banglaOmar&&window.banglaOmar.setSettings){
+      try{
+        const s=await window.banglaOmar.setSettings({hotkeys:next});
+        if(s&&s.hotkeys){ currentHotkeys=s.hotkeys; renderHotkeyLabels(); }
+        if(msg) msg.textContent='Shortcut save হয়েছে: '+hkLabel(action)+'। Register না হলে উপরের status-এ ✗ দেখাবে।';
+        if(window.banglaOmar.getHotkeyStatus) renderHotkeyStatus(await window.banglaOmar.getHotkeyStatus());
+      }catch(err){ if(msg) msg.textContent='Shortcut save হয়নি: '+err.message; }
+    }
+  },true);
+  const reset=document.getElementById('hotkeyResetBtn');
+  if(reset) reset.onclick=async()=>{
+    stopRecording();
+    if(window.banglaOmar&&window.banglaOmar.setSettings){
+      const s=await window.banglaOmar.setSettings({hotkeys:{...OkkhorHotkeys.DEFAULT_HOTKEYS}});
+      if(s&&s.hotkeys){ currentHotkeys=s.hotkeys; renderHotkeyLabels(); }
+      if(msg) msg.textContent='Shortcut default-এ ফিরেছে।';
+      if(window.banglaOmar.getHotkeyStatus) renderHotkeyStatus(await window.banglaOmar.getHotkeyStatus());
+    }
+  };
+  // update status
+  const uText=document.getElementById('updateStatusText');
+  const checkBtn=document.getElementById('checkUpdateBtn');
+  const installBtn=document.getElementById('installUpdateBtn');
+  function renderUpdate(u){
+    if(!u||!uText) return;
+    const map={idle:'Update check করা হয়নি',checking:'Update check হচ্ছে…',
+      available:'নতুন version v'+u.version+' পাওয়া গেছে, download শুরু হচ্ছে…',
+      downloading:'Update download হচ্ছে '+u.percent+'%',
+      ready:'Update v'+u.version+' ready — restart করে install করুন',
+      'up-to-date':'আপনি latest version-এ আছেন'+(u.version?' (v'+u.version+')':''),
+      error:'Update check হয়নি: '+(u.error||'network সমস্যা হতে পারে'),
+      unavailable:'Dev build-এ auto-update চলে না, installed app-এ চলবে'};
+    uText.textContent=map[u.phase]||u.phase;
+    if(installBtn) installBtn.style.display=u.phase==='ready'?'':'none';
+    if(checkBtn) checkBtn.disabled=(u.phase==='checking'||u.phase==='downloading');
+  }
+  if(checkBtn) checkBtn.onclick=async()=>{ if(window.banglaOmar&&window.banglaOmar.checkUpdates) renderUpdate(await window.banglaOmar.checkUpdates()); };
+  if(installBtn) installBtn.onclick=()=>{ if(window.banglaOmar&&window.banglaOmar.installUpdate) window.banglaOmar.installUpdate(); };
+  if(window.banglaOmar&&window.banglaOmar.getUpdateStatus) window.banglaOmar.getUpdateStatus().then(renderUpdate).catch(()=>{});
+  if(window.banglaOmar&&window.banglaOmar.onUpdateStatus) window.banglaOmar.onUpdateStatus(renderUpdate);
+  renderHotkeyLabels();
+})();

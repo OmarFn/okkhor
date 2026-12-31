@@ -25,5 +25,9 @@ contextBridge.exposeInMainWorld('banglaOmar', {
   getDiagnostics: () => ipcRenderer.invoke('get-diagnostics'),
   openLogFolder: () => ipcRenderer.invoke('open-log-folder'),
   clearLogs: () => ipcRenderer.invoke('clear-logs'),
-  onSettings: (cb) => ipcRenderer.on('settings', (e, s) => cb(s))
+  onSettings: (cb) => ipcRenderer.on('settings', (e, s) => cb(s)),
+  getUpdateStatus: () => ipcRenderer.invoke('get-update-status'),
+  checkUpdates: () => ipcRenderer.invoke('check-updates'),
+  installUpdate: () => ipcRenderer.invoke('install-update'),
+  onUpdateStatus: (cb) => ipcRenderer.on('update-status', (e, s) => cb(s))
 });

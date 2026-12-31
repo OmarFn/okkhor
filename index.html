@@ -20,7 +20,7 @@
     </nav>
     <div class="side-foot">
       <div class="side-status"><span class="dot" id="sideDot"></span><span id="sideMode">English mode</span></div>
-      <div class="side-ver">Okkhor 1.0.1 · Engine: BanglaOmar 10.1.0<br>MD Omar Faruque</div>
+      <div class="side-ver">Okkhor 1.0.2 · Engine: BanglaOmar 10.1.0<br>MD Omar Faruque</div>
     </div>
   </aside>
 
@@ -36,18 +36,18 @@
     <section class="page active" id="page-home">
       <div class="feature-list">
         <div class="feature">
-          <kbd>F2</kbd>
-          <div><strong>Bangla / English — anywhere</strong><p>Word, Messenger, browser — যেখানে cursor, সেখানেই Avro Phonetic বাংলা। আবার F2 চাপলে English। কোনো overlay নেই।</p></div>
-          <button id="overlayBtn" class="btn">Toggle (F2)</button>
+          <kbd id="kbdToggle">F2</kbd>
+          <div><strong>Bangla / English — anywhere</strong><p>Word, Messenger, browser — যেখানে cursor, সেখানেই Avro Phonetic বাংলা। আবার <span class="hk-toggle">F2</span> চাপলে English। কোনো overlay নেই।</p></div>
+          <button id="overlayBtn" class="btn">Toggle (<span class="hk-toggle">F2</span>)</button>
         </div>
         <div class="feature">
-          <kbd>F7</kbd>
-          <div><strong>Offline Bangla voice typing</strong><p>Kontho-র মতো system-wide voice। Internet লাগবে না, লেখা cursor-এর জায়গাতেই বসবে। F8 backup।</p></div>
-          <button id="voiceBtn" class="btn primary" title="F7 (F8 backup)">Start voice</button>
+          <kbd id="kbdVoice">F7</kbd>
+          <div><strong>Offline Bangla voice typing</strong><p>Kontho-র মতো system-wide voice। Internet লাগবে না, লেখা cursor-এর জায়গাতেই বসবে। <span class="hk-backup">F8</span> backup।</p></div>
+          <button id="voiceBtn" class="btn primary" title="Voice shortcut">Start voice</button>
         </div>
         <div class="feature">
           <kbd>Tray</kbd>
-          <div><strong>Runs in the system tray</strong><p>Window বন্ধ করলেও F2/F7 চলবে। Tray icon-এ double-click করলে mini toolbar, right-click-এ সব option।</p></div>
+          <div><strong>Runs in the system tray</strong><p>Window বন্ধ করলেও shortcut চলবে। Tray icon-এ double-click করলে mini toolbar, right-click-এ সব option।</p></div>
         </div>
       </div>
 
@@ -84,7 +84,7 @@
           <div>ami → আমি<br>tumi → তুমি<br>kemon achO → কেমন আছো<br>bangla → বাংলা<br>bhalO / bhalo → ভালো<br>Bangladeshe → বাংলাদেশে</div>
           <div>c=চ ch=ছ kh=খ gh=ঘ j=জ z=য jh=ঝ th=থ dh=ধ ph/f=ফ bh/v=ভ sh/S=শ Sh=ষ<br>T=ট D=ড N=ণ R=ড় Rh=ঢ় Ng=ঙ NG=ঞ ng=ং<br>o=অ (omor → অমর) O=ও/ো (Omar → ওমর)<br>I/ee=ঈ/ী U=ঊ/ূ oo=উ/ু OI=ঐ/ৈ OU=ঔ/ৌ rri=ঋ/ৃ</div>
           <div>যুক্তাক্ষর: kk=ক্ক st=স্ত nd=ন্দ kkh/kx=ক্ষ gg=জ্ঞ chh=চ্ছ (ichha → ইচ্ছা)<br>y=য়/য-ফলা w=ব-ফলা rr=রেফ (korrmo → কর্ম)<br>ং = ng • ঁ = ^ • ঃ = : • হসন্ত = ,, • break = ` • ৎ = t`` • ৳ = $<br>সংখ্যা: 2026 → ২০২৬ • দাঁড়ি: . → ।</div>
-          <div>Hotkey: <b>F2</b> বাংলা/English, <b>F7</b> voice (<b>F8</b> backup, Ctrl+Shift+B / Ctrl+Shift+V)।<br>Laptop-এ কাজ না করলে <b>Fn+F2 / Fn+F7</b> চাপুন বা Fn Lock চালু করুন।</div>
+          <div>Shortcut: <b class="hk-toggle">F2</b> বাংলা/English, <b class="hk-voice">F7</b> voice (<b class="hk-backup">F8</b> backup)। Settings থেকে নিজের পছন্দের shortcut বদলানো যায়।<br>Function key কাজ না করলে <b>Fn</b> সহ চাপুন বা Fn Lock চালু করুন।</div>
         </div>
       </section>
     </section>
@@ -93,13 +93,24 @@
       <section class="card" id="settingsPanel">
         <div class="card-head"><strong>Settings</strong><span class="card-sub">পরিবর্তন সঙ্গে সঙ্গে save ও apply হবে</span></div>
         <div class="settings-list">
-          <label class="setting"><span>Mode toast<small>F2 চাপলে ছোট notification</small></span><input type="checkbox" id="setToast"></label>
+          <label class="setting"><span>Mode toast<small>Shortcut চাপলে ছোট notification</small></span><input type="checkbox" id="setToast"></label>
           <label class="setting"><span>Voice punctuation<small>দাঁড়ি, কমা, প্রশ্নবোধক নিজে বসবে</small></span><input type="checkbox" id="setPunct"></label>
           <label class="setting"><span>Dictionary autocorrect<small>749 শব্দ: bhalo → ভালো, Omar → ওমর</small></span><input type="checkbox" id="setDict"></label>
           <label class="setting"><span>Windows চালু হলে শুরু<small>Tray-তে minimized অবস্থায়</small></span><input type="checkbox" id="setLogin"></label>
           <label class="setting"><span>শুরুতে tray-তে থাকুন<small>Main window না খুলে tray-তে</small></span><input type="checkbox" id="setTray"></label>
           <label class="setting"><span>Editor auto-save<small>লেখা এই ডিভাইসেই সংরক্ষণ হবে (localStorage), কোথাও upload হয় না। শেয়ার করা PC-তে বন্ধ রাখুন</small></span><input type="checkbox" id="setAutosave"></label>
           <label class="setting"><span>Reduce motion<small>Animation কমিয়ে শান্ত UI</small></span><input type="checkbox" id="setMotion"></label>
+        </div>
+        <div class="settings-list" style="margin-top:14px">
+          <div class="setting"><span>বাংলা / English shortcut<small>Button-এ click করে নতুন key combination চাপুন (Esc = বাতিল)</small></span><button class="btn hotkey-btn" data-hotkey="toggle">F2</button></div>
+          <div class="setting"><span>Voice shortcut<small>Function key একা, নয়তো Ctrl/Alt সহ combination</small></span><button class="btn hotkey-btn" data-hotkey="voice">F7</button></div>
+          <div class="setting"><span>Voice backup shortcut<small>তিনটি shortcut আলাদা হতে হবে</small></span><button class="btn hotkey-btn" data-hotkey="voiceBackup">F8</button></div>
+          <div class="setting"><span>Shortcut reset<small>Default-এ ফিরিয়ে নিন</small></span><button class="btn ghost" id="hotkeyResetBtn">Reset to default</button></div>
+        </div>
+        <div id="hotkeyMsg" class="diag-text" style="margin-top:8px"></div>
+        <div class="settings-list" style="margin-top:14px">
+          <label class="setting"><span>Auto-check updates<small>App চালু হলে GitHub release-এ নতুন version খুঁজবে</small></span><input type="checkbox" id="setAutoUpdate"></label>
+          <div class="setting"><span>Update<small id="updateStatusText">Update status জানা নেই</small></span><span><button class="btn" id="checkUpdateBtn">Check for updates</button> <button class="btn primary" id="installUpdateBtn" style="display:none">Restart করে install</button></span></div>
         </div>
         <div class="diag-row">
           <button id="diagBtn" class="btn">Diagnostics</button>
@@ -121,6 +132,7 @@ document.querySelectorAll('.nav-item').forEach(function(b){
   };
 });
 </script>
+<script src="hotkeys.js"></script>
 <script src="transliterate.js"></script>
 <script src="voice-util.js"></script>
 <script src="voice.js"></script>

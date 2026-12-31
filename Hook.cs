@@ -10,17 +10,18 @@ using System.Reflection;
 [assembly: AssemblyTitle("OkkhorHook")]
 [assembly: AssemblyProduct("Okkhor")]
 [assembly: AssemblyCompany("Omar Faruque")]
-[assembly: AssemblyVersion("9.0.0.0")]
-[assembly: AssemblyFileVersion("9.0.0.0")]
+[assembly: AssemblyVersion("9.1.0.0")]
+[assembly: AssemblyFileVersion("9.1.0.0")]
 
 namespace Okkhor {
   public static class Hook {
     static bool bangla = false;
-    public const string Version = "9.0.0";
+    public const string Version = "9.1.0";
     static string buffer = "";
     static string prevRendered = "";
     static IntPtr hookId = IntPtr.Zero;
     static int lastF2Tick=-10000, lastF7Tick=-10000, lastF8Tick=-10000;
+    static volatile bool hotkeysEnabled = true; // KEYS OFF when user set custom shortcuts (Electron owns them)
     static readonly object Gate=new object();
     static uint mainThreadId=0;
     static LowLevelKeyboardProc proc = HookCallback;
@@ -198,7 +199,7 @@ namespace Okkhor {
       bool isUp = (msg == WM_KEYUP || msg == WM_SYSKEYUP);
       uint vk = kb.vkCode;
 
-      if (vk == 0x71) { // F2: Bangla <-> English, everywhere, no overlay
+      if (hotkeysEnabled && vk == 0x71) { // F2: Bangla <-> English, everywhere, no overlay
         // Timestamp debounce, NOT a down-flag: if the F2 keyup is ever
         // missed (focus change, hook re-register), a stuck flag made every
         // later F2 press do nothing (Omar video, v7.2.0). 300ms window
@@ -206,11 +207,11 @@ namespace Okkhor {
         if (isDown && Environment.TickCount - lastF2Tick > 300) { lastF2Tick = Environment.TickCount; SetMode(!bangla); }
         return (IntPtr)1;
       }
-      if (vk == 0x76) { // F7: PRIMARY voice key (v8.4.0, Omar could not get F8 to work)
+      if (hotkeysEnabled && vk == 0x76) { // F7: PRIMARY voice key (v8.4.0, Omar could not get F8 to work)
         if (isDown && Environment.TickCount - lastF7Tick > 300) { lastF7Tick = Environment.TickCount; Emit("F7"); }
         return (IntPtr)1;
       }
-      if (vk == 0x77) { // F8: BACKUP voice key, same action as F7
+      if (hotkeysEnabled && vk == 0x77) { // F8: BACKUP voice key, same action as F7
         if (isDown && Environment.TickCount - lastF8Tick > 300) { lastF8Tick = Environment.TickCount; Emit("F8"); }
         return (IntPtr)1;
       }
@@ -281,6 +282,8 @@ namespace Okkhor {
           else if (line == "PING") Emit("PONG");
           else if (line == "DICT OFF") { Phonetic.Autocorrect = false; Log("autocorrect off"); }
           else if (line == "DICT ON") { Phonetic.Autocorrect = true; Log("autocorrect on"); }
+          else if (line == "KEYS OFF") { hotkeysEnabled = false; Log("built-in hotkeys off (custom shortcuts)"); }
+          else if (line == "KEYS ON") { hotkeysEnabled = true; Log("built-in hotkeys on (defaults)"); }
           else if (line == "VERSION") Emit("VERSION " + Version);
           else if (line == "QUIT") Environment.Exit(0);
         }
