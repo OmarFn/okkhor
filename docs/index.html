@@ -97,6 +97,11 @@ h2{font-size:clamp(30px,4.4vw,44px);margin:10px 0 12px;color:var(--navy)}
 .plan li::before{content:"✓ ";color:var(--gold);font-weight:800}
 .plan .btn{display:block;text-align:center}
 .note{margin-top:16px;color:var(--mut);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:36px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px}
+.step .num{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#f2d57e;display:grid;place-items:center;font-family:Manrope,sans-serif;font-weight:800;font-size:19px;margin-bottom:14px}
+.step h3{font-size:20px;color:var(--navy);margin-bottom:8px}
+.step p{color:var(--mut);line-height:1.75}
 details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
 summary{font-family:"Baloo Da 2",sans-serif;font-weight:700;font-size:18px;color:var(--navy);cursor:pointer}
 details p{color:var(--mut);line-height:1.75;margin-top:10px}
@@ -110,7 +115,7 @@ footer b{color:#fff;font-family:"Baloo Da 2",sans-serif}
 <body>
 <header class="top"><div class="nav">
 <a class="logo" href="#"><span class="mark">অ</span> অক্ষর <span style="font-family:Manrope;font-size:15px;opacity:.8">Okkhor</span></a>
-<nav><a href="#features">বৈশিষ্ট্য</a><a href="#demo">কীভাবে কাজ করে</a><a href="#pricing">দাম</a><a href="#faq">জিজ্ঞাসা</a></nav>
+<nav><a href="#features">বৈশিষ্ট্য</a><a href="#demo">কীভাবে কাজ করে</a><a href="#pricing">দাম</a><a href="#buy">কীভাবে কিনবেন</a><a href="#faq">জিজ্ঞাসা</a></nav>
 <a class="btn btn-gold" style="padding:9px 18px;font-size:15px" href="https://github.com/OmarFn/okkhor/releases">Download</a>
 </div></header>
 
@@ -140,8 +145,8 @@ footer b{color:#fff;font-family:"Baloo Da 2",sans-serif}
 <div class="sec-k">FEATURES</div><h2>কেন অক্ষর?</h2>
 <p class="lead">বাংলা টাইপিংয়ের সবচেয়ে সহজ পথ, প্রতিদিনের কাজের জন্য বানানো, হালকা আর দ্রুত।</p>
 <div class="grid">
-<div class="card"><div class="ic">⌨</div><h3>নিজের পছন্দের shortcut</h3><p>বাংলা/English আর voice-এর shortcut নিজে ঠিক করুন Settings থেকে। একটা key চাপলেই পুরো Windows জুড়ে বাংলা/English বদলে যায়, কোনো overlay নেই।</p></div>
-<div class="card"><div class="ic">🎙</div><h3>Offline voice typing</h3><p>বললেই বাংলা লেখা। Internet লাগে না, আপনার কথা আপনার PC-তেই থাকে, বাইরে যায় না।</p></div>
+<div class="card"><div class="ic">Key</div><h3>নিজের পছন্দের shortcut</h3><p>বাংলা/English আর voice-এর shortcut নিজে ঠিক করুন Settings থেকে। একটা key চাপলেই পুরো Windows জুড়ে বাংলা/English বদলে যায়, কোনো overlay নেই।</p></div>
+<div class="card"><div class="ic">Voice</div><h3>Offline voice typing</h3><p>বললেই বাংলা লেখা। Internet লাগে না, আপনার কথা আপনার PC-তেই থাকে, বাইরে যায় না।</p></div>
 <div class="card"><div class="ic">749</div><h3>স্মার্ট dictionary</h3><p>749 শব্দের autocorrect dictionary, সাধারণ ভুল নিজে নিজে ঠিক করে দেয়।</p></div>
 <div class="card"><div class="ic">Tray</div><h3>Tray mini toolbar</h3><p>System tray থেকে এক ক্লিকে mode দেখুন আর বদলান। ছোট, পরিষ্কার, কাজের সময় বিরক্ত করে না।</p></div>
 <div class="card"><div class="ic">Avro</div><h3>পরিচিত Avro Phonetic</h3><p>যে layout-এ অভ্যস্ত, ঠিক সেটাই। নতুন করে কিছু শেখার দরকার নেই।</p></div>
@@ -167,6 +172,18 @@ footer b{color:#fff;font-family:"Baloo Da 2",sans-serif}
 <p class="note">Payment: bKash / Nagad, WhatsApp-এ যোগাযোগ করলেই বিস্তারিত পাবেন: 01791-454136</p>
 </section>
 
+<section id="buy" class="reveal" style="padding-top:0">
+<div class="sec-k">HOW TO BUY</div><h2>কীভাবে কিনবেন</h2>
+<p class="lead">পুরো প্রক্রিয়াটাই WhatsApp-এ, সহজ চার ধাপে। কোনো account খোলা বা card-এর ঝামেলা নেই।</p>
+<div class="steps">
+<div class="step"><div class="num">1</div><h3>Download ও install করুন</h3><p>উপরের Download বোতাম থেকে installer নামিয়ে install করুন। প্রথমবার চালু করার দিন থেকে ৭ দিনের free trial, সব feature নিজে ব্যবহার করে দেখুন।</p></div>
+<div class="step"><div class="num">2</div><h3>WhatsApp-এ order করুন</h3><p>পছন্দ হলে <a href="https://wa.me/8801791454136?text=Okkhor%20kinte%20chai" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700">01791-454136</a> নম্বরে WhatsApp করে জানান কোন প্ল্যান চান: Lifetime (৳499) নাকি Office / Team (৳1,999)।</p></div>
+<div class="step"><div class="num">3</div><h3>bKash / Nagad-এ payment</h3><p>WhatsApp-এই payment-এর নম্বর ও বিস্তারিত দেওয়া হবে। bKash বা Nagad-এ টাকা পাঠিয়ে transaction-এর তথ্য WhatsApp-এ জানালেই হবে।</p></div>
+<div class="step"><div class="num">4</div><h3>License ও support পান</h3><p>Payment নিশ্চিত হলেই WhatsApp-এ আপনার license নিশ্চিতকরণ ও চালু করার নির্দেশনা পাঠানো হবে। এরপর যেকোনো সমস্যায় একই WhatsApp নম্বরেই বাংলায় support পাবেন।</p></div>
+</div>
+<p class="note">Trial চলাকালীনই কিনতে পারেন, আবার trial শেষের পরও কিনতে পারেন। কেনার আগে কোনো প্রশ্ন থাকলে WhatsApp-এ জিজ্ঞেস করুন, উত্তর বাংলাতেই পাবেন।</p>
+</section>
+
 <section id="faq" class="reveal" style="padding-top:0">
 <div class="sec-k">FAQ</div><h2>সাধারণ জিজ্ঞাসা</h2>
 <details><summary>কোন Windows-এ চলবে?</summary><p>Windows 10 ও 11 (64-bit)। Install করতে admin লাগে না, নিজের user account-এই বসে।</p></details>
@@ -174,7 +191,12 @@ footer b{color:#fff;font-family:"Baloo Da 2",sans-serif}
 <details><summary>Shortcut বদলানো যাবে?</summary><p>হ্যাঁ। Settings-এ গিয়ে বাংলা/English, voice আর voice backup, তিনটারই shortcut নিজের পছন্দমতো বসাতে পারবেন।</p></details>
 <details><summary>Update কীভাবে পাব?</summary><p>App নিজে নতুন version check করে জানিয়ে দেবে, এক click-এ restart করে install হবে। Settings থেকে auto-check বন্ধও করা যায়।</p></details>
 <details><summary>আমার লেখা কি কোথাও পাঠানো হয়?</summary><p>না। অক্ষর আপনার টাইপ করা লেখা বা voice কোথাও পাঠায় না।</p></details>
-<details><summary>কীভাবে কিনব?</summary><p>WhatsApp করুন 01791-454136 নম্বরে। bKash/Nagad-এ payment-এর পর license পেয়ে যাবেন।</p></details>
+<details><summary>Trial কখন শুরু হয়?</summary><p>Download করে install করার পর প্রথমবার app চালু করার দিন থেকে ৭ দিনের trial ধরা হয়। এই সময়ে সব feature ব্যবহার করে দেখতে পারবেন, কোনো টাকা লাগবে না।</p></details>
+<details><summary>Trial শেষ হলে কী হবে?</summary><p>Trial শেষে ব্যবহার চালিয়ে যেতে license কিনতে হবে। উপরের "কীভাবে কিনবেন" ধাপগুলো অনুসরণ করে WhatsApp-এ order করলেই হবে, নতুন করে install করার দরকার নেই।</p></details>
+<details><summary>License কীভাবে চালু হবে?</summary><p>Payment নিশ্চিত হওয়ার পর WhatsApp-এই আপনার license নিশ্চিতকরণ ও চালু করার নির্দেশনা পাঠিয়ে দেওয়া হবে। কোথাও আটকে গেলে একই WhatsApp-এ জানালেই ধাপে ধাপে সাহায্য করা হবে।</p></details>
+<details><summary>Payment কীভাবে করব?</summary><p>bKash বা Nagad-এ। WhatsApp-এ (01791-454136) order জানালে payment-এর নম্বর ও বিস্তারিত পাঠানো হবে। টাকা পাঠানোর পর transaction-এর তথ্য WhatsApp-এ জানিয়ে দিন।</p></details>
+<details><summary>কয়টা PC-তে চলবে?</summary><p>Lifetime প্ল্যান একজনের নিজের ব্যবহারের জন্য। অফিস বা টিমের জন্য Office / Team প্ল্যানে ৫টি PC-তে license থাকে। এর বেশি PC লাগলে WhatsApp-এ জানান।</p></details>
+<details><summary>Support কোথায় পাব?</summary><p>WhatsApp-এই: 01791-454136। Install, shortcut, voice বা license, যেকোনো সমস্যায় বাংলায় মেসেজ করুন।</p></details>
 <details><summary>SmartScreen warning দেখালে?</summary><p>নতুন software বলে Windows মাঝে মাঝে warning দেখায়। More info → Run anyway চাপলেই install হবে।</p></details>
 </section>
 
