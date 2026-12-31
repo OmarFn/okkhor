@@ -743,6 +743,26 @@
     "rongo":"রঙ্গ",
     "shongo":"সঙ্গ",
     "longo":"লঙ্গ",
+    "prochur":"প্রচুর","prochar":"প্রচার","procholito":"প্রচলিত","prochondo":"প্রচণ্ড","prochesta":"প্রচেষ্টা",
+    "ochol":"অচল","achol":"অচল","sochol":"সচল","chanchal":"চঞ্চল","chonchol":"চঞ্চল",
+    "cholche":"চলছে","cholchi":"চলছি","cholbo":"চলবো","cholbe":"চলবে","cholle":"চললে","chollo":"চললো","cholo":"চলো","chole":"চলে","cholun":"চলুন",
+    "chesta":"চেষ্টা","chirodin":"চিরদিন","chithi":"চিঠি","chena":"চেনা","chene":"চেনে","chini":"চিনি","chul":"চুল","chup":"চুপ","chap":"চাপ","chapa":"চাপা",
+    "choturtho":"চতুর্থ","pancham":"পঞ্চম","shostho":"ষষ্ঠ","panch":"পাঁচ","panchti":"পাঁচটি",
+    "hochchhe":"হচ্ছে","hochchhi":"হচ্ছি","hochchho":"হচ্ছো","hochchhen":"হচ্ছেন","hocchhi":"হচ্ছি","hocchho":"হচ্ছো",
+    "porche":"পড়ছে","porchhi":"পড়ছি","porchi":"পড়ছি","porte":"পড়তে","porlam":"পড়লাম","porlo":"পড়লো",
+    "tomar":"তোমার","dokan":"দোকান","lok":"লোক","barite":"বাড়িতে","gelo":"গেলো","elo":"এলো",
+    "khamokha":"খামোখা","khamokhai":"খামোখাই","shorbo":"সর্ব","noy":"নয়",
+    "egaro":"এগারো","baro":"বারো","tero":"তেরো","chouddo":"চৌদ্দ","ponero":"পনেরো","sholo":"ষোলো","sotero":"সতেরো","atharo":"আঠারো","unish":"ঊনিশ","bish":"বিশ",
+    "ekush":"একুশ","baish":"বাইশ","teish":"তেইশ","chobbish":"চব্বিশ","panchish":"পঁচিশ","chhabbish":"ছাব্বিশ","shatash":"সাতাশ","attash":"আটাশ","unotrish":"ঊনত্রিশ","trish":"ত্রিশ",
+    "ekotrish":"একত্রিশ","battish":"বত্রিশ","tettrish":"তেত্রিশ","choutrish":"চৌত্রিশ","poitrish":"পঁয়ত্রিশ","chhottrish":"ছত্রিশ","shattrish":"সাঁইত্রিশ","attrish":"আটত্রিশ","unochollish":"ঊনচল্লিশ","chollish":"চল্লিশ",
+    "ekchollish":"একচল্লিশ","biyallish":"বিয়াল্লিশ","tetallish":"তেতাল্লিশ","chuyallish":"চুয়াল্লিশ","poitallish":"পঁয়তাল্লিশ","chhechollish":"ছেচল্লিশ","shatchollish":"সাতচল্লিশ","atchollish":"আটচল্লিশ","unoponchash":"ঊনপঞ্চাশ","ponchash":"পঞ্চাশ",
+    "ekanno":"একান্ন","bayanno":"বায়ান্ন","tippanno":"তিপ্পান্ন","chuanno":"চুয়ান্ন","ponchanno":"পঞ্চান্ন","chhappanno":"ছাপ্পান্ন","shatanno":"সাতান্ন","atanno":"আটান্ন","unoshait":"ঊনষাট","shait":"ষাট",
+    "eksotti":"একষট্টি","basotti":"বাষট্টি","teshotti":"তেষট্টি","choushotti":"চৌষট্টি","poishotti":"পঁয়ষট্টি","chheshotti":"ছেষট্টি","shatshotti":"সাতষট্টি","atshotti":"আটষট্টি","unoshottor":"ঊনসত্তর","shottor":"সত্তর",
+    "ekattor":"একাত্তর","bahattor":"বাহাত্তর","tehattor":"তেহাত্তর","chuattor":"চুয়াত্তর","pochattor":"পঁচাত্তর","chhiattor":"ছিয়াত্তর","shatattor":"সাতাত্তর","atattor":"আটাত্তর","ashi":"আশি",
+    "ekashi":"একাশি","birashi":"বিরাশি","tirashi":"তিরাশি","churashi":"চুরাশি","pachashi":"পঁচাশি","chhiyashi":"ছিয়াশি","shatashi":"সাতাশি","atashi":"আটাশি","unonobboi":"ঊননব্বই","nobboi":"নব্বই",
+    "ekanobboi":"একানব্বই","biranobboi":"বিরানব্বই","tiranobboi":"তিরানব্বই","churanobboi":"চুরানব্বই","pachanobboi":"পঁচানব্বই","chhiyanobboi":"ছিয়ানব্বই","shatanobboi":"সাতানব্বই","atanobboi":"আটানব্বই","niranobboi":"নিরানব্বই",
+    "eksho":"একশো","duisho":"দুইশো","tinsho":"তিনশো","charsho":"চারশো","pachsho":"পাঁচশো","chhoysho":"ছয়শো","satsho":"সাতশো","atsho":"আটশো",
+    "jacche":"যাচ্ছে","jacchi":"যাচ্ছি","jaccho":"যাচ্ছো","jacchen":"যাচ্ছেন","khacche":"খাচ্ছে","khacchi":"খাচ্ছি","ghumacche":"ঘুমাচ্ছে","ashlam":"আসলাম","ashlo":"আসলো","porchhe":"পড়ছে","porchho":"পড়ছো",
     "jaO":"যাও",
     "daO":"দাও",
     "naO":"নাও",
@@ -776,6 +796,19 @@
   // Letters Avro treats the same in either case (capitals not in this list are meaningful)
   const normalize=(w)=>w.replace(/[ABCEFHKLMPQVWXJ]/g,c=>c.toLowerCase());
 
+  // Natural-spelling verb suffixes must NOT conjunct with the stem:
+  // korchi=করছি (not কর্ছি), likhte=লিখতে, janle=জানলে, korlam=করলাম,
+  // korlo=করলো, korbo=করবো. Insert the Avro break (`) before the suffix
+  // consonant; jacche/hocche (চ্ছ) normalize cch->chh first. Gated by
+  // autocorrect so autocorrect-off stays pure Avro rules.
+  function suffixBreaks(word){
+    let w = word.replace(/cch(?=[ieo])/g, 'chh');
+    w = w.replace(/([bcdfghjklmnpqrstvwxz])(chhi|chhe|chho|chhen|chi|che|cho|chen|chh|ch|c)$/,
+      (m, stem, suf) => stem + '`' + suf.replace('chh', 'ch'));
+    w = w.replace(/([bcdfghjklmnpqrstvwxz])(lam|len|te|le|lo|ba|bi|bo|be|ben)$/,
+      (m, stem, suf) => stem + '`' + (suf === 'lo' ? 'lO' : suf === 'bo' ? 'bO' : suf));
+    return w;
+  }
   let autocorrect=true;
   function setAutocorrect(on){autocorrect=on!==false;}
   function transliterate(word){
@@ -783,6 +816,7 @@
     if(autocorrect&&DICT[word])return DICT[word];
     word=normalize(word);
     if(autocorrect&&DICT[word])return DICT[word];
+    if(autocorrect)word=suffixBreaks(word);
     let out='',i=0,lastCons=false,prevVowel=false,noConjunct=false,forceFull=false;
     while(i<word.length){
       const ch=word[i];

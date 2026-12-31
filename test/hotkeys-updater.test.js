@@ -69,7 +69,7 @@ test('update state machine truthful transitions', () => {
   s = reduceUpdate(s, { type: 'downloaded', version: '1.0.3' });
   assert.strictEqual(s.phase, 'ready'); assert.strictEqual(canInstall(s), true);
   assert.strictEqual(reduceUpdate(s, { type: 'error', error: 'x' }).phase, 'ready');
-  assert.strictEqual(reduceUpdate(INITIAL_UPDATE_STATE, { type: 'not-available', version: '1.0.2' }).phase, 'up-to-date');
+  assert.strictEqual(reduceUpdate(INITIAL_UPDATE_STATE, { type: 'not-available', version: '1.0.3' }).phase, 'up-to-date');
   assert.strictEqual(reduceUpdate(INITIAL_UPDATE_STATE, { type: 'unavailable', error: 'dev-build' }).phase, 'unavailable');
   assert.strictEqual(reduceUpdate(INITIAL_UPDATE_STATE, { type: 'error', error: 'ENOTFOUND' }).phase, 'error');
   assert.strictEqual(reduceUpdate(INITIAL_UPDATE_STATE, { type: 'progress', percent: 10 }).phase, 'idle');
@@ -90,6 +90,6 @@ test('wiring: updater + hotkeys present in main/builder/workflow/website', () =>
   assert.ok(!docs.includes('F2'), 'website must not promote F2');
   assert.ok(docs.includes('নিজের পছন্দের shortcut'));
   const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'));
-  assert.strictEqual(pkg.version, '1.0.2');
+  assert.strictEqual(pkg.version, '1.0.3');
   assert.strictEqual(pkg.dependencies['electron-updater'], '6.8.11');
 });

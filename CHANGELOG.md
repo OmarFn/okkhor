@@ -1,3 +1,10 @@
+## 1.0.3 (2026-12-31)
+- Phonetic hosonto fix: natural verb suffixes আর stem-এর সাথে যুক্তাক্ষর হয় না
+  (korchi=করছি, likhchhi=লিখছি, likhte=লিখতে, janle=জানলে, korlam=করলাম,
+  korlo=করলো, korbo=করবো, hocche/jacche=হচ্ছে/যাচ্ছে)। Dictionary 749→912
+  (প্রচুর, চেষ্টা, চলছে, সংখ্যা, tomar/dokan/lok-এর natural spelling ইত্যাদি)।
+  Hook.cs-এও একই rule mirror করা।
+
 ## 1.0.2 (2026-12-31)
 - Customizable shortcuts: Settings-এ click-to-record করে বাংলা/English toggle,
   voice ও voice backup-এর hotkey বদলানো যায় (default F2/F7/F8 অপরিবর্তিত)।

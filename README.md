@@ -3,13 +3,13 @@
 Windows-এর জন্য Avro Phonetic বাংলা টাইপিং। নিজের পছন্দের shortcut চাপলেই যেকোনো app-এ বাংলা/English, offline voice typing, tray mini toolbar, 749-word autocorrect dictionary, auto-update।
 
 Website: https://omarfn.github.io/okkhor/
-Download: Okkhor-Setup-1.0.2.exe — https://github.com/OmarFn/okkhor/releases/tag/v1.0.2
+Download: Okkhor-Setup-1.0.3.exe — https://github.com/OmarFn/okkhor/releases/tag/v1.0.3
 Releases: https://github.com/OmarFn/okkhor/releases
 কিনতে / support: WhatsApp 01791-454136
 
 Publisher: **MD Omar Faruque**
 
-Okkhor v1.0.2 is based on the BanglaOmar v10.1.0 engine, rebranded for sale.
+Okkhor v1.0.3 is based on the BanglaOmar v10.1.0 engine, rebranded for sale.
 
 ## ব্যবহার
 - **নিজের পছন্দের shortcut** — বাংলা / English toggle, যেকোনো জায়গায়, overlay ছাড়া সরাসরি cursor-এ (default F2, Settings থেকে বদলানো যায়)

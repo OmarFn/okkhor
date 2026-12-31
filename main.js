@@ -15,7 +15,7 @@ const { validateIpcArgs, isAllowedExternal, isLocalFileUrl, MAX_TEXT } = require
 const { isDefaultHotkeys } = require('./hotkeys.js');
 const { INITIAL_UPDATE_STATE, reduceUpdate, canCheck, canInstall } = require('./updater-state.js');
 const { shell } = require('electron');
-const APP_VERSION = '1.0.2';
+const APP_VERSION = '1.0.3';
 const PUBLISHER = 'MD Omar Faruque';
 
 let win = null, toast = null, voiceWin = null, tray = null, toolbar = null, trayClickTimer = null;

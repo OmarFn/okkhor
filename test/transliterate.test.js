@@ -135,3 +135,38 @@ test('empty / invalid input is safe', () => {
   assert.strictEqual(T.transliterate(null), '');
   assert.strictEqual(T.transliterate(undefined), '');
 });
+
+const CORPUS = [
+  ['likhchhi','লিখছি'],['likhchi','লিখছি'],['korchi','করছি'],['korchhi','করছি'],
+  ['bolche','বলছে'],['dekhche','দেখছে'],['asche','আসছে'],['thakche','থাকছে'],
+  ['likhche','লিখছে'],['bolchi','বলছি'],['dekhchi','দেখছি'],['aschi','আসছি'],
+  ['hocche','হচ্ছে'],['hochchhe','হচ্ছে'],['jacche','যাচ্ছে'],['khacche','খাচ্ছে'],
+  ['ghumacche','ঘুমাচ্ছে'],['porche','পড়ছে'],['cholche','চলছে'],
+  ['likhte','লিখতে'],['porte','পড়তে'],['bolte','বলতে'],['dekhte','দেখতে'],
+  ['korte','করতে'],['shunte','শুনতে'],['jante','জানতে'],
+  ['janle','জানলে'],['bujhle','বুঝলে'],['khelle','খেললে'],
+  ['korlam','করলাম'],['bollam','বললাম'],['dekhlam','দেখলাম'],['janlam','জানলাম'],
+  ['shunlam','শুনলাম'],['likhlam','লিখলাম'],['ashlam','আসলাম'],['korlen','করলেন'],
+  ['korlo','করলো'],['bollo','বললো'],['dekhlo','দেখলো'],['janlo','জানলো'],['ashlo','আসলো'],
+  ['korba','করবা'],['korbi','করবি'],['janbe','জানবে'],['shunbe','শুনবে'],['likhbo','লিখবো'],
+  ['prochur','প্রচুর'],['birokto','বিরক্ত'],['khamokhai','খামোখাই'],['hosonto','হসন্ত'],
+  ['prochar','প্রচার'],['procholito','প্রচলিত'],['chesta','চেষ্টা'],['cholo','চলো'],['chole','চলে'],
+  ['panch','পাঁচ'],['chollish','চল্লিশ'],['ashi','আশি'],['eksho','একশো'],
+  ['tomar','তোমার'],['dokan','দোকান'],['lok','লোক'],['barite','বাড়িতে'],['gelo','গেলো'],
+  ['school','স্কুল'],['bondhu','বন্ধু'],['dhonnobad','ধন্যবাদ'],['kemon','কেমন'],['acho','আছো'],
+];
+test('natural-spelling corpus: no stray hosonto in verb suffixes', () => {
+  for (const [roman, bn] of CORPUS) assert.strictEqual(T.transliterate(roman), bn, roman);
+  assert.strictEqual(T.transliterateText('ami banglay likhchhi'), 'আমি বাংলায় লিখছি');
+  assert.strictEqual(T.transliterateText('kemon acho'), 'কেমন আছো');
+  assert.strictEqual(T.transliterateText('ami prochur birokto hocchi'), 'আমি প্রচুর বিরক্ত হচ্ছি');
+});
+test('compose backspace removes last unit cleanly, no stray hosonto', () => {
+  let s = { roman: '', rendered: '' };
+  for (const k of 'korchi') s = T.compose(s, k);
+  assert.strictEqual(s.rendered, 'করছি');
+  s = T.compose(s, 'Backspace'); assert.strictEqual(s.rendered, 'করছ');
+  s = T.compose(s, 'Backspace'); assert.strictEqual(s.rendered, 'করচ');
+  s = T.compose(s, 'Backspace'); assert.strictEqual(s.rendered, 'কর');
+  s = T.compose(s, 'Backspace'); assert.strictEqual(s.rendered, 'ক');
+});
